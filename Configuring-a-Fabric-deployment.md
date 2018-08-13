@@ -58,7 +58,7 @@ PeerOrgs:
     Users:
       Count: 1
 ```
-Using the example above, the `cryptogen` tool will generate certificates and private keys for the organizations OrderingNodes (comprised of 4 ordering nodes), Frontends (comprised of 2 frontends), LaSIGE, and IBM (each one comprised of 2 peers and a single client besides the administrator). The generated crypto material will like as follows:
+Using the example above, the `cryptogen` tool will generate certificates and private keys for the organizations OrderingNodes (comprised of 4 ordering nodes), Frontends (comprised of 2 frontends), LaSIGE, and IBM (each one comprised of 2 peers and a single client besides the administrator). The generated crypto material will look like as follows:
 
 ```
 $ ls crypto-config/ordererOrganizations/node.bft/orderers/
@@ -250,30 +250,36 @@ Application: &ApplicationDefaults
 ```
 An important thing to notice is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component.
 
-Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts. In the case of ordering nodes and the frontend, edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresses, and ports of each host running an ordering node. This file must be the same across all ordering nodes, and should look something like this:
+Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts. In the case of ordering nodes and the frontend:
+
+1. Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresses, and ports of each host running an ordering node. This file must be the same across all ordering nodes, and should look like this:
 
 ```
 #server id, address and port (the ids from 0 to n-1 are the service replicas) 
-0 192.168.1.1 11000
-1 192.168.1.2 11000
-2 192.168.1.3 11000
-3 192.168.1.4 11000
+0 0.node.bft 11000
+1 1.node.bft 11000
+2 2.node.bft 11000
+3 3.node.bft 11000
+```
+
+2. Edit the GENESIS and MSPID parameters at the `./<TYPE>__material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
+
+3. Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate to `cert<ID>.pem` and the private key to `keystore.pem`. The contents of the directory should look as follows:
+
+```
+ls orderingnode_material/config/keys/
+cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore.pem
+
+ls frontend_material/config/keys/
+cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore.pem
 ```
 
 In the machine running the peer, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml`. If the peer is supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`. This is because it is in that folder that `create_peer_container.sh` will attempt to mount a volume containing the socket file.
 
 In the machine running the client, make sure to set `peer->address` from `core.yaml` to the correct endpoint. In the case of this "`SampleOrg`" network, the entrypoint corresponds to the IP address of the machine executing the peer at port `7051`. If the machine's IP address is `192.168.1.6`, then the value of the parameter should be `192.168.1.6:7051`. Alternatively, you can leave `core.yaml` unchanged and pass the endpoint later, when invoking `create_cli_container.sh`.
 
-Once you are done configuring the files, execute the `create_<TYPE>_container.sh` script at each host. You will need to supply a name for the container as a parameter. Each script will output the following:
 
-```
-Container ID for <container name> is <container id>
-Launch the <TYPE> by typing 'docker start -a <container name>'
-Stop the <TYPE> by typing 'docker stop <container name>'
-```
-Make sure to use the same IDs of 0 to 3 for the ordering nodes when creating their containers with `create_orderingnode_container.sh`. In the case of the frontend's container, make also sure it's ID is `1000` when running `create_frontend_container.sh`. You should also start the containers in the same order as in the local enviroment.
-
-6. At this point you can launch the containers with the commands indicated by the output of the scripts. However, before you are able to create channels, there is one extra step that needs to be performed in the case of "`SampleOrg`". As previously said, the images already have the genesis block for the system channel created. Since the configuration contained within that block was prepared for a local enviroment, it contains an incorrect address for the frontend at this point (it is set to `172.17.0.6:7050`, the expected docker address for the local deployment). Nonetheless, the CLI image we provide contains a script to update the list of frontends. Assuming the entrypoint for the frontend is `192.168.1.5:7050`, launch the container and execute the following commands:
+At this point you can launch the containers with the commands indicated by the output of the scripts. However, before you are able to create channels, there is one extra step that needs to be performed in the case of "`SampleOrg`". As previously said, the images already have the genesis block for the system channel created. Since the configuration contained within that block was prepared for a local enviroment, it contains an incorrect address for the frontend at this point (it is set to `172.17.0.6:7050`, the expected docker address for the local deployment). Nonetheless, the CLI image we provide contains a script to update the list of frontends. Assuming the entrypoint for the frontend is `192.168.1.5:7050`, launch the container and execute the following commands:
 
 ```
 peer channel fetch config genesisblock -c bftchannel -o 192.168.1.5:7050
