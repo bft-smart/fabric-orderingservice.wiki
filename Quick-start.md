@@ -208,7 +208,7 @@ Alternatively, you can generate workload by using another special program that e
 startWorkload.sh <frontend ID> <channel ID> <num workers> <payload size> <txs per worker> <random|unsigned|signed> <delay (ms)>
 ```
 
-## 11. Recovering and reconfiguration
+## 11. Recovery and reconfiguration
 
 Each ordering node can be re-started after a crash, as long as the total number of simultaneously crashed nodes do not exceed `f`. Furthermore, it is also possible to change the set of ordering nodes on-the-fly via BFT-SMaRt's reconfiguration protocol. In order to add a node to the group, start it as you would any other node. To make that node join the existing group, use the `reconfigure.sh` script from within a `bftsmart/fabric-tools` container as follows:
 
