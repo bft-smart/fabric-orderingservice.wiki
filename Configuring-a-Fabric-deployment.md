@@ -83,21 +83,8 @@ Admin@ibm.bft  User1@ibm.bft
 The respective `configtx.yaml` file to generate the genesis block should be:
 
 ```
-# Copyright IBM Corp. All Rights Reserved.
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-
----
-################################################################################
-#
-#   Profile
-#
-#   - Different configuration profiles may be encoded here to be specified
-#   as parameters to the configtxgen tool
-#
-################################################################################
 Profiles:
+
     BFTGenesis:
         Orderer:
             <<: *OrdererDefaults
@@ -109,6 +96,7 @@ Profiles:
                 Organizations:
                     - *LaSIGE
                     - *IBM
+
     BFTChannel:
         Consortium: BFTConsortium
         Application:
@@ -117,47 +105,30 @@ Profiles:
                 - *LaSIGE
                 - *IBM
 
-################################################################################
-#
-#   Section: Organizations
-#
-#   - This section defines the different organizational identities which will
-#   be referenced later in the configuration.
-#
-################################################################################
 Organizations:
 
     - &OrderingNodes
-        # DefaultOrg defines the organization which is used in the sampleconfig
-        # of the fabric.git development environment
+
         Name: OrderingNodes
 
-        # ID to load the MSP definition as
         ID: NodesMSP
 
-        # MSPDir is the filesystem path which contains the MSP configuration
         MSPDir: crypto-config/ordererOrganizations/node.bft/msp
 
-        # turn off security for the channel
         AdminPrincipal: Role.MEMBER
 
     - &Frontends
-        # DefaultOrg defines the organization which is used in the sampleconfig
-        # of the fabric.git development environment
+
         Name: Frontends
 
-        # ID to load the MSP definition as
         ID: FrontendsMSP
 
-        # MSPDir is the filesystem path which contains the MSP configuration
         MSPDir: crypto-config/ordererOrganizations/frontend.bft/msp
 
-        # turn off security for the channel
         AdminPrincipal: Role.MEMBER
 
     - &LaSIGE
-        # DefaultOrg defines the organization which is used in the sampleconfig
-        # of the fabric.git development environment
+
         Name: LaSIGE
 
         # ID to load the MSP definition as
@@ -165,89 +136,55 @@ Organizations:
 
         MSPDir: crypto-config/peerOrganizations/lasige.bft/msp
 
-        # turn off security for the peer
         AdminPrincipal: Role.MEMBER
 
         AnchorPeers:
-            # AnchorPeers defines the location of peers which can be used
-            # for cross org gossip communication.  Note, this value is only
-            # encoded in the genesis block in the Application section context
+
             - Host: 0.peer.lasige.bft
               Port: 7051
 
     - &IBM
-        # DefaultOrg defines the organization which is used in the sampleconfig
-        # of the fabric.git development environment
+
         Name: IBM
 
-        # ID to load the MSP definition as
         ID: IBMMSP
 
         MSPDir: crypto-config/peerOrganizations/ibm.bft/msp
 
-        # turn off security for the peer
         AdminPrincipal: Role.MEMBER
 
         AnchorPeers:
-            # AnchorPeers defines the location of peers which can be used
-            # for cross org gossip communication.  Note, this value is only
-            # encoded in the genesis block in the Application section context
+
             - Host: 0.peer.ibm.bft
               Port: 7051
-################################################################################
-#
-#   SECTION: Orderer
-#
-#   - This section defines the values to encode into a config transaction or
-#   genesis block for orderer related parameters
-#
-################################################################################
+
 Orderer: &OrdererDefaults
 
-    # Orderer Type: The orderer implementation to start
-    # Available types are "solo" and "kafka"
     OrdererType: bftsmart
 
     Addresses:
         - 1000.frontend.bft:7050
         - 2000.frontend.bft:7050
 
-    # Batch Timeout: The amount of time to wait before creating a batch
     BatchTimeout: 2s
 
-    # Batch Size: Controls the number of messages batched into a block
     BatchSize:
 
-        # Max Message Count: The maximum number of messages to permit in a batch
         MaxMessageCount: 10
 
-        # Absolute Max Bytes: The absolute maximum number of bytes allowed for
-        # the serialized messages in a batch.
         AbsoluteMaxBytes: 98 MB
 
-        # Preferred Max Bytes: The preferred maximum number of bytes allowed for
-        # the serialized messages in a batch. A message larger than the preferred
-        # max bytes will result in a batch larger than preferred max bytes.
         PreferredMaxBytes: 512 KB
 
-    # Organizations is the list of orgs which are defined as participants on
-    # the orderer side of the network
     Organizations:
 
-################################################################################
-#
-#   SECTION: Application
-#
-#   - This section defines the values to encode into a config transaction or
-#   genesis block for application related parameters
-#
-################################################################################
 Application: &ApplicationDefaults
 
     # Organizations is the list of orgs which are defined as participants on
     # the application side of the network
     Organizations:
 ```
+
 An important thing to notice is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component.
 
 Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts. In the case of ordering nodes and the frontend:
