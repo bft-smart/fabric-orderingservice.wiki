@@ -205,23 +205,23 @@ $ docker run -i -t --rm --network=bft_network --name=<NODE ID>.node.bft -e NODE_
 $ docker run -i -t --rm --network=bft_network --name=<FRONTEND ID>.frontend.bft -e FRONTEND_CONFIG_DIR=/bft-config/config/ -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/frontend_material/:/bft-config/  bftsmart/fabric-frontend:x86_64-1.1.1 <FRONTEND ID>
 ```
 
-The containers for the peers are still configured the same way as in standard Fabric deployments: either by editing the `core.yaml` file or by defining environment variables matching the structure of such file. Nonetheless, it is still necessary to mount the crypto material in the container. In the case of this example configuration, the parameters to be modified are `peer->gossip->bootstrap`, `peer->gossip->endpoint`, `peer->mspConfigPath`, and `peer->localMspId`. For instance, peer `0.peer.lasige.bft` would need these parameters defined to:
+The containers for the peers are still configured the same way as in standard Fabric deployments: either by editing the `core.yaml` file or by defining environment variables matching the structure of such file. Nonetheless, it is still necessary to mount the crypto material in the container. In the case of this example configuration, the parameters to be modified are `peer->gossip->bootstrap`, `peer->gossip->endpoint`, `peer->mspConfigPath`, and `peer->localMspId`. This means that for each peer <ID> at organization <ORG>, the values of these parameters should be:
 
 ```
-bootstrap: 0.peer.lasige.bft:7051
-endpoint: 0.peer.lasige.bft:7051
+bootstrap: <ID>.peer.<ORG>.bft:7051
+endpoint: <ID>.peer.<ORG>.bft:7051
 mspConfigPath: /bft-config/fabric/msp
-localMspId: LaSIGEMSP
+localMspId: <ORG>MSP
 ```
 
 And be deployed as follows:
 
 ```
-$ docker create -i -t --rm --network=bridge --name=0.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
+$ docker create -i -t --rm --network=bridge --name=<ID>.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
 
-$ docker network connect bft_network 0.peer.lasige.bft
+$ docker network connect bft_network <ID>.peer.<ORG>.bft
 
-$ docker start -a 0.peer.lasige.bft
+$ docker start -a <ID>.peer.<ORG>.bft
 ```
 
 If you prefer, you can also use environment variables to define the above parameters instead of editing `core.yaml`. Furthermore, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml` (or by correctly setting `$CORE_VM_ENDPOINT`). If the peers are supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`.
