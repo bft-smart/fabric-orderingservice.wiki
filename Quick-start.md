@@ -1,6 +1,6 @@
 You can quickly launch a HLF network, comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. These following instructions - as well as this README in general - assume you have entry-level knowledge of both docker and HLF. This setup uses the default 'SampleOrg' organization across all parties.
 
-## 1. Create a new docker network named `bft_network`.
+## 1. Create a new docker network named `bft_network`
 
 * In the case of a local deployment where all principals execute within the same host, create the network with docker's standard bridge driver with the command `docker network create -d bridge bft_network`
 
@@ -26,7 +26,7 @@ docker network create -d overlay --attachable bft-network
 
 Finally, at every other host other than the manager, execute the `docker swarm join` command with the parameters that were given in the output of `docker swarm init`. After that, you should  have the network available and ready for the next steps.
 
-## 2. Download the ordering service's images and create containers.
+## 2. Download the ordering service's images and create containers
 
 Execute the commands bellow in the same order (each one from a different terminal):
 
@@ -44,8 +44,7 @@ docker run -i -t --rm --network=bft_network --name=bft.frontend.1000 bftsmart/fa
 docker run -i -t --rm --network=bft_network --name=bft.frontend.2000 bftsmart/fabric-frontend:x86_64-1.1.1 2000
 ```
 
-
-## 3. Start the peers.
+## 3. Start the peers
 
 At this juncture, we can use the official peer image provided by the Hyperledger project. Moreover, we assume that the docker daemon has its UNIX socket available at `/var/run/docker.socket`, so we will mount a volume in the container at `/var/run/` to give it access to the daemon. This is necessary because peers will perform chaincode execution by creating their own containers to execute their instantiated chaincodes.
 
@@ -70,7 +69,7 @@ docker network connect bft_network bft.peer.1
 docker start -a bft.peer.1
 ```
 
-## 4. Create the clients.
+## 4. Create the clients
 
 We will create 2 clients, each one configured to contact a different peer as its endpoint. To do this, we will instead use the image from our own repository:
 
@@ -83,7 +82,7 @@ You can also use the official client image (`hyperledger/fabric-tools:x86_64-1.1
 
 You have now the whole network booted up, using the `SampleOrg` organization for both clients, peers, and the ordering service.
 
-## 5. Create the artifacts.
+## 5. Create the artifacts
 
 Switch to the terminal where you launched `bft.cli.0`. You should have access to the container's command line. The rest of the commands should be issued from within it. Generate the transactions to create a new channel named "channel47" and to update its anchor peers as follows:
 
@@ -93,7 +92,7 @@ configtxgen -profile SampleSingleMSPChannel -outputAnchorPeersUpdate anchor.tx -
 ```
 Notice we are not generating the genesis block for the system channel because the images already come with one generated. The name of the system channel is "bftchannel".
 
-## 6. Create and join a new channel.
+## 6. Create and join a new channel
 
 Send the transactions to the orderng service by contacting the frontend:
 
@@ -109,7 +108,7 @@ You should now have a file named "channel47.block" in your current directory of 
 peer channel join -b channel47.block
 ```
 
-## 7. Install and instantiate chaincode.
+## 7. Install and instantiate chaincode
 
 This container includes the official examples available at the officiak HLF source code. Install and instantiate the following  example chaincode:
 
@@ -117,7 +116,7 @@ This container includes the official examples available at the officiak HLF sour
 peer chaincode install -n example02 -v 1.0 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
 peer chaincode instantiate -o bft.frontend.1000:7050 -C channel47 -n example02 -v 1.0 -c '{"Args":["init","a","100","b","200"]}'
 ```
-## 8. Issue invocations and queries.
+## 8. Issue invocations and queries
 
 You can now perform queries and invocations to the chaincode:
 
@@ -181,7 +180,7 @@ Query Result: 90
 
 Alternatively to typing all these commands manually, you can simply execute `query_demo.sh` anywhere within `bft.cli.1`'s container.
 
-## 10. Generate workload.
+## 10. Generate workload
 
 You can also use special test clients to issue workload into the ordering service. To create a client that receives blocks from channel47:
 
@@ -209,7 +208,7 @@ Alternatively, you can generate workload by using another special program that e
 startWorkload.sh <frontend ID> <channel ID> <num workers> <payload size> <txs per worker> <random|unsigned|signed> <delay (ms)>
 ```
 
-## 11. Recovering and reconfiguration <a name="reconfig"/>
+## 11. Recovering and reconfiguration
 
 Each ordering node can be re-started after a crash, as long as the total number of simultaneously crashed nodes do not exceed `f`. Furthermore, it is also possible to change the set of ordering nodes on-the-fly via BFT-SMaRt's reconfiguration protocol. In order to add a node to the group, start it as you would any other node. To make that node join the existing group, use the `reconfigure.sh` script from within a `bftsmart/fabric-tools` container as follows:
 
