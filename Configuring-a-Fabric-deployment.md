@@ -217,14 +217,14 @@ localMspId: LaSIGEMSP
 And be deployed as follows:
 
 ```
-docker create -i -t --rm --network=bridge --name=0.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
+$ docker create -i -t --rm --network=bridge --name=0.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
 
-docker network connect bft_network 0.peer.lasige.bft
+$ docker network connect bft_network 0.peer.lasige.bft
 
-docker start -a 0.peer.lasige.bft
+$ docker start -a 0.peer.lasige.bft
 ```
 
-Furthermore, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml` (or by correctly setting `$CORE_VM_ENDPOINT`). If the peers are supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`.
+If you prefer, you can also use environment variables to define the above parameters instead of editing `core.yaml`. Furthermore, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml` (or by correctly setting `$CORE_VM_ENDPOINT`). If the peers are supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`.
 
 In the machine running the client, make sure to set `peer->address` from `core.yaml` to the correct endpoint. In the case of this "`SampleOrg`" network, the entrypoint corresponds to the IP address of the machine executing the peer at port `7051`. If the machine's IP address is `192.168.1.6`, then the value of the parameter should be `192.168.1.6:7051`. Alternatively, you can leave `core.yaml` unchanged and pass the endpoint later, when invoking `create_cli_container.sh`.
 
