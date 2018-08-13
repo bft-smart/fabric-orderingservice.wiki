@@ -1,1 +1,1 @@
-Welcome to the BFT ordering service wiki! Please check the README for a quick start guide and how to compile the code. For a more in-dept look at how to configure a Fabric deployment with this ordering service, you can read our guide.
+Welcome to the BFT ordering service wiki! Please check the README for a quick start guide and how to compile the code. For a more in-dept look at how to configure a Fabric deployment with this ordering service, you can (read our guide)[Configuring-a-Fabric-deployment].
