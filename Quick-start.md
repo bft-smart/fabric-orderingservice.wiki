@@ -218,3 +218,5 @@ reconfigure.sh <node id> <ip address> <port>
 ```
 
 In order to remove a node from the group, use the same script specifying only the node id. Bear in mind that when doing this in a distributed setting, it is necessary to copy the ``./hyperledger-bftsmart/config/currentView``file into the containers that are about to join the group before anything else is done. This is because this file specifies the set of nodes that comprise the most up-to-date group. You must also make sure that the `bftsmart/fabric-tools` container is also given this file.
+
+Finally, bear in mind that for the moment, recovering and reconfiguration of frontends is not supported.
