@@ -53,10 +53,10 @@ $ ls crypto-config/ordererOrganizations/node.bft/orderers/
 $ ls crypto-config/ordererOrganizations/frontend.bft/orderers/
 1000.frontend.bft  2000.frontend.bft
 
-ls crypto-config/peerOrganizations/lasige.bft/peers/
+$ ls crypto-config/peerOrganizations/lasige.bft/peers/
 0.peer.lasige.bft  1.peer.lasige.bft
 
-ls crypto-config/peerOrganizations/lasige.bft/users/
+$ ls crypto-config/peerOrganizations/lasige.bft/users/
 Admin@lasige.bft  User1@lasige.bft
 
 $ ls crypto-config/peerOrganizations/ibm.bft/peers/
