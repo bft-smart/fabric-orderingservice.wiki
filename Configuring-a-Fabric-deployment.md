@@ -3,16 +3,8 @@ To configure the ordering nodes, frontends, peers, and clients, you can use the 
 The first thing to do is to create the crypto material for the organizations and the genesis block for the system channel. You will need to use the official `cryptogen` tool and the `configtxgen` tool provided by us. You can access these tools from within a `bftsmart/fabric-tools` container (or alternatively, by copying the tool from the container to your machine). You should create organizations for both the ordering service and for the peers that will run chaincodes. In the case of the ordering service, there should be created one organization for the ordering nodes and other for the frontends. An example configuration file for such setup is:
 
 ```
-# Multi-organization setup for BFT-SMaRt
-#
-# ---------------------------------------------------------------------------
-# "OrdererOrgs" - Organizations associated with the ordering service
-# ---------------------------------------------------------------------------
 OrdererOrgs:
 
-  # ---------------------------------------------------------------------------
-  # Ordering nodes
-  # ---------------------------------------------------------------------------
   - Name: OrderingNodes
 
     Domain: node.bft
@@ -23,9 +15,6 @@ OrdererOrgs:
       Count: 4
       Hostname: "{{.Index}}"
 
-  # ---------------------------------------------------------------------------
-  # Frontends
-  # ---------------------------------------------------------------------------
   - Name: Frontends
     Domain: frontend.bft
 
@@ -33,9 +22,6 @@ OrdererOrgs:
       - Hostname: 1000
       - Hostname: 2000
 
-# ---------------------------------------------------------------------------
-# "PeerOrgs" - Organizations for the endorsing/comitting peers
-# ---------------------------------------------------------------------------
 PeerOrgs:
 
   - Name: LaSIGE
@@ -131,7 +117,6 @@ Organizations:
 
         Name: LaSIGE
 
-        # ID to load the MSP definition as
         ID: LaSIGEMSP
 
         MSPDir: crypto-config/peerOrganizations/lasige.bft/msp
@@ -180,8 +165,6 @@ Orderer: &OrdererDefaults
 
 Application: &ApplicationDefaults
 
-    # Organizations is the list of orgs which are defined as participants on
-    # the application side of the network
     Organizations:
 ```
 
@@ -204,10 +187,10 @@ Once the crypto material and genesis block are generated, you can now use the af
 3. Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate to `cert<ID>.pem` and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
 ```
-ls orderingnode_material/config/keys/
+$ ls orderingnode_material/config/keys/
 cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore.pem
 
-ls frontend_material/config/keys/
+$ ls frontend_material/config/keys/
 cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore.pem
 ```
 
