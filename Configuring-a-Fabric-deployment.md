@@ -1,5 +1,7 @@
 To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service.
 
+## Fabric's crypto material
+
 The first thing to do is to create the crypto material for the organizations and the genesis block for the system channel. You will need to use the official `cryptogen` tool and the `configtxgen` tool provided by us. You can access these tools from within a `bftsmart/fabric-tools` container (or alternatively, by copying the tool from the container to your machine). You should create organizations for both the ordering service and for the peers that will run chaincodes. In the case of the ordering service, there should be created one organization for the ordering nodes and other for the frontends. An example configuration file for such setup is:
 
 ```
@@ -169,9 +171,11 @@ Application: &ApplicationDefaults
 
 An important thing to notice is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component.
 
-Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts. In the case of ordering nodes and the frontend:
+Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts.
 
-1. Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresses, and ports of each host running an ordering node. This file must be the same across all ordering nodes, and should look like this:
+## Ordering Nodes and Frontends
+
+Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresses, and ports of each host running an ordering node. This file must be the same across all ordering nodes, and should look like this:
 
 ```
 #server id, address and port (the ids from 0 to n-1 are the service replicas) 
@@ -181,9 +185,9 @@ Once the crypto material and genesis block are generated, you can now use the af
 3 3.node.bft 11000
 ```
 
-2. Edit the GENESIS and MSPID parameters at the `./<TYPE>__material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
+Edit the GENESIS and MSPID parameters at the `./<TYPE>__material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
 
-3. Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
+Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
 ```
 $ ls orderingnode_material/config/keys/
@@ -204,6 +208,7 @@ $ docker run -i -t --rm --network=bft_network --name=<NODE ID>.node.bft -e NODE_
 #At the hosts for the frontends
 $ docker run -i -t --rm --network=bft_network --name=<FRONTEND ID>.frontend.bft -e FRONTEND_CONFIG_DIR=/bft-config/config/ -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/frontend_material/:/bft-config/  bftsmart/fabric-frontend:x86_64-1.1.1 <FRONTEND ID>
 ```
+## Peers
 
 The containers for the peers are still configured the same way as in standard Fabric deployments: either by editing the `core.yaml` file or by defining environment variables matching the structure of such file. Nonetheless, it is still necessary to mount the crypto material in the container. In the case of this example configuration, the parameters to be modified are `peer->gossip->bootstrap`, `peer->gossip->endpoint`, `peer->mspConfigPath`, and `peer->localMspId`. This means that for each peer `<ID>` at organization `<ORG>`, the values of these parameters should be:
 
@@ -229,7 +234,9 @@ $ docker start -a <ID>.peer.<ORG>.bft
 
 If you prefer, you can also use environment variables to define the above parameters instead of editing `core.yaml`. Furthermore, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml` (or by correctly setting `$CORE_VM_ENDPOINT`). If the peers are supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`.
 
-To configure the containers for the clients, the parameters of importance are `peer->address`, `peer->mspConfigPath`, and `peer->localMspId`:
+## Clients
+
+In the case of the clients, the parameters of importance are `peer->address`, `peer->mspConfigPath`, and `peer->localMspId`:
 
 ```
 peer:
