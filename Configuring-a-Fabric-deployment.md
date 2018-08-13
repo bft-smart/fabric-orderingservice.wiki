@@ -229,17 +229,52 @@ $ docker start -a <ID>.peer.<ORG>.bft
 
 If you prefer, you can also use environment variables to define the above parameters instead of editing `core.yaml`. Furthermore, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml` (or by correctly setting `$CORE_VM_ENDPOINT`). If the peers are supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`.
 
-In the machine running the client, make sure to set `peer->address` from `core.yaml` to the correct endpoint. In the case of this "`SampleOrg`" network, the entrypoint corresponds to the IP address of the machine executing the peer at port `7051`. If the machine's IP address is `192.168.1.6`, then the value of the parameter should be `192.168.1.6:7051`. Alternatively, you can leave `core.yaml` unchanged and pass the endpoint later, when invoking `create_cli_container.sh`.
-
-
-At this point you can launch the containers with the commands indicated by the output of the scripts. However, before you are able to create channels, there is one extra step that needs to be performed in the case of "`SampleOrg`". As previously said, the images already have the genesis block for the system channel created. Since the configuration contained within that block was prepared for a local enviroment, it contains an incorrect address for the frontend at this point (it is set to `172.17.0.6:7050`, the expected docker address for the local deployment). Nonetheless, the CLI image we provide contains a script to update the list of frontends. Assuming the entrypoint for the frontend is `192.168.1.5:7050`, launch the container and execute the following commands:
+To configure the containers for the clients, the parameters of importance are `peer->address`, `peer->mspConfigPath`, and `peer->localMspId`:
 
 ```
-peer channel fetch config genesisblock -c bftchannel -o 192.168.1.5:7050
-echo "[\"192.168.1.5:7050\"]" > addresses.json
-update_frontend_entrypoint.sh genesisblock addresses.json update.tx
-peer channel signconfigtx -f update.tx 
-peer channel update -o 192.168.1.5:7050 -c bftchannel -f update.tx
+peer:
+
+    mspConfigPath: /bft-config/fabric/msp
+    localMspId: <ORG>MSP
 ```
 
-From this point on, you should be able to create new channels and invoke the chaincode as in the previous section.
+And the deployment looks like:
+
+```
+docker run -i -t --rm --network=bft_network -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/cli_material/:/bft-config/ -e CORE_PEER_ADDRESS=<ID>.peer.<ORG>.bft:7051 bftsmart/fabric-tools:x86_64-1.1.1
+```
+
+If you expect to create the channel creation transaction and the achor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier. However, keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`:
+
+```
+
+    - &LaSIGE
+
+        Name: LaSIGE
+
+        ID: LaSIGEMSP
+
+        MSPDir: /bft-config/fabric/LaSIGE/msp
+
+        AdminPrincipal: Role.MEMBER
+
+        AnchorPeers:
+
+            - Host: 0.peer.lasige.bft
+              Port: 7051
+
+    - &IBM
+
+        Name: IBM
+
+        ID: IBMMSP
+
+        MSPDir: /bft-config/fabric/IBM/msp
+
+        AdminPrincipal: Role.MEMBER
+
+        AnchorPeers:
+
+            - Host: 0.peer.ibm.bft
+              Port: 7051
+```
