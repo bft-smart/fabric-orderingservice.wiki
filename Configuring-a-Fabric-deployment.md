@@ -127,8 +127,6 @@ Profiles:
 ################################################################################
 Organizations:
 
-    # SampleOrg defines an MSP using the sampleconfig.  It should never be used
-    # in production but may be used as a template for other definitions
     - &OrderingNodes
         # DefaultOrg defines the organization which is used in the sampleconfig
         # of the fabric.git development environment
