@@ -183,7 +183,7 @@ Once the crypto material and genesis block are generated, you can now use the af
 
 2. Edit the GENESIS and MSPID parameters at the `./<TYPE>__material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
 
-3. Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate to `cert<ID>.pem` and the private key to `keystore.pem`. The contents of the directory should look as follows:
+3. Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
 ```
 $ ls orderingnode_material/config/keys/
@@ -192,6 +192,8 @@ cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore
 $ ls frontend_material/config/keys/
 cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore.pem
 ```
+
+If you are familiar with the BFT-SMaRt library, you may have noticed that we are placing the keys associated to the Fabric deployment in the same place as the keys used by the library. This is because the ordering service is designed to make the library and the application share the same set of keys, instead of demanding developers to manage two independent set of keys.
 
 Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at /home/jcs/<TYPE>_material across all hosts and the chosen folder to place them at the containers is /bft-config/:
 
@@ -203,7 +205,26 @@ $ docker run -i -t --rm --network=bft_network --name=<NODE ID>.node.bft -e NODE_
 $ docker run -i -t --rm --network=bft_network --name=<FRONTEND ID>.frontend.bft -e FRONTEND_CONFIG_DIR=/bft-config/config/ -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/frontend_material/:/bft-config/  bftsmart/fabric-frontend:x86_64-1.1.1 <FRONTEND ID>
 ```
 
-In the machine running the peer, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml`. If the peer is supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`. This is because it is in that folder that `create_peer_container.sh` will attempt to mount a volume containing the socket file.
+The containers for the peers are still configured the same way as in standard Fabric deployments: either by editing the `core.yaml` file or by defining environment variables matching the structure of such file. Nonetheless, it is still necessary to mount the crypto material in the container. In the case of this example configuration, the parameters to be modified are `peer->gossip->bootstrap`, `peer->gossip->endpoint`, `peer->mspConfigPath`, and `peer->localMspId`. For instance, peer `0.peer.lasige.bft` would need these parameters defined to:
+
+```
+bootstrap: 0.peer.lasige.bft:7051
+endpoint: 0.peer.lasige.bft:7051
+mspConfigPath: /bft-config/fabric/msp
+localMspId: LaSIGEMSP
+```
+
+And be deployed as follows:
+
+```
+docker create -i -t --rm --network=bridge --name=0.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
+
+docker network connect bft_network 0.peer.lasige.bft
+
+docker start -a 0.peer.lasige.bft
+```
+
+Furthermore, make sure that docker can be correctly accessed from inside the container, by checking the `vm->endpoint` parameter from `core.yaml` (or by correctly setting `$CORE_VM_ENDPOINT`). If the peers are supposed to access docker using UNIX sockets, make sure the host machine is creating the socket file at `/var/run/docker.sock` folder and that the value of the parameter is set to `unix:///var/run/docker.sock`.
 
 In the machine running the client, make sure to set `peer->address` from `core.yaml` to the correct endpoint. In the case of this "`SampleOrg`" network, the entrypoint corresponds to the IP address of the machine executing the peer at port `7051`. If the machine's IP address is `192.168.1.6`, then the value of the parameter should be `192.168.1.6:7051`. Alternatively, you can leave `core.yaml` unchanged and pass the endpoint later, when invoking `create_cli_container.sh`.
 
