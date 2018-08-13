@@ -208,10 +208,13 @@ $ docker run -i -t --rm --network=bft_network --name=<FRONTEND ID>.frontend.bft 
 The containers for the peers are still configured the same way as in standard Fabric deployments: either by editing the `core.yaml` file or by defining environment variables matching the structure of such file. Nonetheless, it is still necessary to mount the crypto material in the container. In the case of this example configuration, the parameters to be modified are `peer->gossip->bootstrap`, `peer->gossip->endpoint`, `peer->mspConfigPath`, and `peer->localMspId`. This means that for each peer `<ID>` at organization `<ORG>`, the values of these parameters should be:
 
 ```
-bootstrap: <ID>.peer.<ORG>.bft:7051
-endpoint: <ID>.peer.<ORG>.bft:7051
-mspConfigPath: /bft-config/fabric/msp
-localMspId: <ORG>MSP
+peer:
+    gossip:
+        bootstrap: <ID>.peer.<ORG>.bft:7051
+        endpoint: <ID>.peer.<ORG>.bft:7051
+
+    mspConfigPath: /bft-config/fabric/msp
+    localMspId: <ORG>MSP
 ```
 
 And be deployed as follows:
