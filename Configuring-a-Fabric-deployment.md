@@ -3,6 +3,61 @@ To configure the ordering nodes, frontends, peers, and clients, you can use the 
 The first thing to do is to create the crypto material for the organizations and the genesis block for the system channel. You will need to use the official `cryptogen` tool and the `configtxgen` tool provided by us. You can access these tools from within a `bftsmart/fabric-tools` container (or alternatively, by copying the tool from the container to your machine). You should create organizations for both the ordering service and for the peers that will run chaincodes. In the case of the ordering service, there should be created one organization for the ordering nodes and other for the frontends. An example configuration is:
 
 ```
+# Multi-organization setup for BFT-SMaRt
+#
+# ---------------------------------------------------------------------------
+# "OrdererOrgs" - Organizations associated with the ordering service
+# ---------------------------------------------------------------------------
+OrdererOrgs:
+
+  # ---------------------------------------------------------------------------
+  # Ordering nodes
+  # ---------------------------------------------------------------------------
+  - Name: OrderingNodes
+
+    Domain: node.bft
+    #Prefix: test
+
+    Template:
+
+      Count: 4
+      Hostname: "{{.Index}}"
+
+  # ---------------------------------------------------------------------------
+  # Frontends
+  # ---------------------------------------------------------------------------
+  - Name: Frontends
+    Domain: frontend.bft
+
+    Specs:
+      - Hostname: 1000
+      - Hostname: 2000
+
+# ---------------------------------------------------------------------------
+# "PeerOrgs" - Organizations for the endorsing/comitting peers
+# ---------------------------------------------------------------------------
+PeerOrgs:
+
+  - Name: LaSIGE
+    Domain: lasige.bft
+    Template:
+
+      Count: 2
+      Hostname: "{{.Index}}.peer"
+
+    Users:
+      Count: 1
+
+  - Name: IBM
+    Domain: ibm.bft
+    Template:
+
+      Count: 2
+      Hostname: "{{.Index}}.peer"
+
+    Users:
+      Count: 1
+```
 
 Login to each host machine that will comprise the network and download this repository using `git clone` or any other method of your preference. Execute the respective `prepare_<TYPE>_defaults.sh` scripts from within the `./docker_images` folder, according to what type of process you intend to launch at a particular host.
 
