@@ -169,9 +169,7 @@ Application: &ApplicationDefaults
     Organizations:
 ```
 
-An important thing to notice is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component.
-
-Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts.
+As was already mentioned in the quick start guide, the genesis block must be created using the configtxgen tool provided the bftsmart/fabric-tools image. Another important detail is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
 
 ## Ordering Nodes and Frontends
 
