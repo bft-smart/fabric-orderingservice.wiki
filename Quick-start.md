@@ -1,4 +1,4 @@
-You can quickly launch a HLF network, comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. The following instructions assume you have entry-level knowledge of both docker and Hyperledger Fabric. This setup uses the default 'SampleOrg' organization across all parties.
+You can quickly launch a HLF network, comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. The following instructions assume you have entry-level knowledge of both docker and Hyperledger Fabric. This setup uses the default 'SampleOrg' organization across all components in the network.
 
 ## 1. Create a new docker network named `bft_network`
 
