@@ -1,9 +1,9 @@
-**[Overview](Overview)**
+### **[Overview](Overview)**
 
-**[Quick start](Quick-start)**
+### **[Quick start](Quick-start)**
 
-**[Configuring a deployment](Configuring-a-Fabric-deployment)**
+### **[Configuring a deployment](Configuring-a-Fabric-deployment)**
 
-**[Compiling](Compiling)**
+### **[Compiling](Compiling)**
 
-**[Executing outside docker](Executing--the-ordering-service-outside-docker)**
+### **[Executing outside docker](Executing--the-ordering-service-outside-docker)**
