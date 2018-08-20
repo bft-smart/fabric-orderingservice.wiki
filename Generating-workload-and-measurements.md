@@ -1,7 +1,7 @@
-Included within this ordering service is a special java client that can emulate the behavior of frontends issuing heavy workloads, in order to produce throughput and latency measurements related to the ordering nodes. It can be used with the default crypto material and "SampleOrg" organization of the ordering nodes. To launch this client, use the `startWorkload.sh` script with the following parameters:
+Included within this ordering service is a special java client that can emulate the behavior of frontends issuing heavy workloads, in order to produce throughput and latency measurements related to the ordering nodes. It can be used with the default crypto material and "SampleOrg" organization of the ordering nodes. To launch this client, use the `startWorkload.sh` script from within a `bftsmart/fabric-tools` container with the following parameters:
 
 ```
-./starWorkload.sh <frontend ID> <channel ID> <num workers> <payload size> <txs per worker> <random|unsigned|signed> <delay (ms)>
+$ starWorkload.sh <frontend ID> <channel ID> <num workers> <payload size> <txs per worker> <random|unsigned|signed> <delay (ms)>
 ```
 
 `<frondend ID>` is supposed to be one of the IDs within the RECEIVERS parameter in `./config/node.config`, but you can supply an ID that is not supposed to be a frontend.  If you do so, the client will still contribute with workload, but will not be able to receive blocks, thus won't be able to collect latency measurements at the client.
