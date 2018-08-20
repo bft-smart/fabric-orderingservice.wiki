@@ -116,7 +116,7 @@ This container includes the official examples available at the officiak HLF sour
 $ peer chaincode install -n example02 -v 1.0 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
 $ peer chaincode instantiate -o bft.frontend.1000:7050 -C channel47 -n example02 -v 1.0 -c '{"Args":["init","a","100","b","200"]}'
 ```
-## 8. Issue invocations and queries
+## 8. Issue invocations and queries  at `bft.cli.0`
 
 You can now perform queries and invocations to the chaincode:
 
