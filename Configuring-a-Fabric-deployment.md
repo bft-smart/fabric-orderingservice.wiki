@@ -183,7 +183,7 @@ Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresse
 3 3.node.bft 11000
 ```
 
-Edit the GENESIS and MSPID parameters at the `./<TYPE>__material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
+Edit the `GENESIS` and `MSPID` parameters at the `./<TYPE>__material/config/node.config` file. `GENESIS` should be the path to the genesis block within the container. `MSPID` should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
 
 Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
@@ -214,7 +214,7 @@ system.initial.view = 0,1,2,3,4,6,7,8,9
 
 To configure the number of frontends present in the system, it suffices to generate the genesis block with the appropriate list in the `Orderer->Addresses` parameter in the `configtx.yaml` file (as previously mentioned). In addition, you can also configure the ordering service to tolerate either Byzantine faults or classic crash faults by setting the `system.bft` to `true` or `false`, respectively.
 
-Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at `/home/jcs/<TYPE>_material` across all hosts and the chosen folder to place them at the containers is /bft-config/:
+Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at `/home/jcs/<TYPE>_material` across all hosts and the chosen folder to place them at the containers is `/bft-config/`:
 
 ```
 #At the hosts for the ordering nodes
