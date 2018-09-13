@@ -214,7 +214,7 @@ system.initial.view = 0,1,2,3,4,6,7,8,9
 
 To configure the number of frontends present in the system, it suffices to generate the genesis block with the appropriate list in the `Orderer->Addresses` parameter in the `configtx.yaml` file (as previously mentioned). In addition, you can also configure the ordering service to tolerate either Byzantine faults or classic crash faults by setting the `system.bft` to `true` or `false`, respectively.
 
-Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at /home/jcs/<TYPE>_material across all hosts and the chosen folder to place them at the containers is /bft-config/:
+Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at `/home/jcs/<TYPE>_material` across all hosts and the chosen folder to place them at the containers is /bft-config/:
 
 ```
 #At the hosts for the ordering nodes
