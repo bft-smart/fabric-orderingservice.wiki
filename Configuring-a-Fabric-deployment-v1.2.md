@@ -15,7 +15,6 @@ OrdererOrgs:
   - Name: OrderingNodes
 
     Domain: node.bft
-    #Prefix: test
 
     Template:
 
