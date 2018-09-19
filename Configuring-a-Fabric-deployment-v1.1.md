@@ -5,17 +5,27 @@ To configure the ordering nodes, frontends, peers, and clients, you can use the 
 The first thing to do is to create the crypto material for the organizations and the genesis block for the system channel. You will need to use the official `cryptogen` tool and the `configtxgen` tool provided by us. You can access these tools from within a `bftsmart/fabric-tools` container (or alternatively, by copying the tool from the container to your machine). You should create organizations for both the ordering service and for the peers that will run chaincodes. In the case of the ordering service, there should be created one organization for the ordering nodes and other for the frontends. An example configuration file for such setup is:
 
 ```
+# ---------------------------------------------------------------------------
+# "OrdererOrgs" - Organizations associated with the ordering service
+# ---------------------------------------------------------------------------
 OrdererOrgs:
 
+  # ---------------------------------------------------------------------------
+  # Ordering nodes
+  # ---------------------------------------------------------------------------
   - Name: OrderingNodes
 
     Domain: node.bft
+    #Prefix: test
 
     Template:
 
       Count: 4
       Hostname: "{{.Index}}"
 
+  # ---------------------------------------------------------------------------
+  # Frontends
+  # ---------------------------------------------------------------------------
   - Name: Frontends
     Domain: frontend.bft
 
@@ -23,10 +33,14 @@ OrdererOrgs:
       - Hostname: 1000
       - Hostname: 2000
 
+# ---------------------------------------------------------------------------
+# "PeerOrgs" - Organizations for the endorsing/committing peers
+# ---------------------------------------------------------------------------
 PeerOrgs:
 
   - Name: LaSIGE
     Domain: lasige.bft
+    EnableNodeOUs: true
     Template:
 
       Count: 2
@@ -37,6 +51,7 @@ PeerOrgs:
 
   - Name: IBM
     Domain: ibm.bft
+    EnableNodeOUs: true
     Template:
 
       Count: 2
