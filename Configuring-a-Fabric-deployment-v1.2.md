@@ -217,7 +217,7 @@ Organizations:
 ```
 _You can download the file represented above [here](configuration-material/v1.2/configtx.yaml)._
 
-Notice that the Writers policy for the OrderingNodes organization uses the rule `"AND('NodesMSP.member','NodesMSP.member')"`. This is done to make committing peers to demand blocks to include 2 signatures from the ordering nodes when the `BlockValidation` policy hierarchy is evaluated. This is because, since we are dealing with Byzantine faults, a single block signature does not suffice. Since this particular example is designed to withstand a single Byzantine fault (f=1), we set the policy to demand f+1 signatures. 
+Notice that the `Writers` policy for the OrderingNodes organization uses the rule `"AND('NodesMSP.member','NodesMSP.member')"`. This is done to make committing peers to demand blocks to include 2 signatures from the ordering nodes when the `BlockValidation` policy hierarchy is evaluated. This is because, since we are dealing with Byzantine faults, a single block signature does not suffice. Since this particular example is designed to withstand a single Byzantine fault (f=1), we set the policy to demand f+1 signatures. 
 
 As was already mentioned in the quick start guide, the genesis block must be created using the `configtxgen` tool provided the bftsmart/fabric-tools image.
 
