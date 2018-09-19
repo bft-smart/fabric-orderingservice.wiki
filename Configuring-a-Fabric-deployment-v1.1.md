@@ -283,7 +283,7 @@ And the deployment looks like:
 docker run -i -t --rm --network=bft_network -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/cli_material/:/bft-config/ -e CORE_PEER_ADDRESS=<ID>.peer.<ORG>.bft:7051 bftsmart/fabric-tools:x86_64-1.1.1
 ```
 
-If you expect to create the channel creation transaction and the achor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier. However, keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`:
+If you expect to create the channel creation transaction and the anchor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier:
 
 ```
 
@@ -317,3 +317,7 @@ If you expect to create the channel creation transaction and the achor peer tran
             - Host: 0.peer.ibm.bft
               Port: 7051
 ```
+
+_You can download the file represented above [here](configuration-material/v1.1/os-config/ibmadmin/fabric/configtx.yaml)._
+
+Keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`.
