@@ -60,7 +60,7 @@ PeerOrgs:
     Users:
       Count: 1
 ```
-_You can download the file represented above (here)[configuration_material/v1.1/crypto-config.yaml]._
+_You can download the file represented above [here](configuration_material/v1.1/crypto-config.yaml)._
 
 Using the example above, the `cryptogen` tool will generate certificates and private keys for the organizations OrderingNodes (comprised of 4 ordering nodes), Frontends (comprised of 2 frontends), LaSIGE, and IBM (each one comprised of 2 peers and a single client besides the administrator). The generated crypto material will look like as follows:
 
