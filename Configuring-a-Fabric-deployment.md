@@ -1,4 +1,4 @@
-To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service.
+To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service. Moreover, it is assumed you have entry-level knowledge of both docker and Hyperledger Fabric and that you have already gone through the [quick start guide](Quick-start).
 
 ## Fabric's crypto material
 
@@ -169,9 +169,7 @@ Application: &ApplicationDefaults
     Organizations:
 ```
 
-An important thing to notice is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component.
-
-Once the crypto material and genesis block are generated, you can now use the aforementioned `prepare_<TYPE>_defaults.sh` scripts.
+As was already mentioned in the quick start guide, the genesis block must be created using the configtxgen tool provided the bftsmart/fabric-tools image. Another important detail is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
 
 ## Ordering Nodes and Frontends
 
@@ -185,7 +183,7 @@ Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresse
 3 3.node.bft 11000
 ```
 
-Edit the GENESIS and MSPID parameters at the `./<TYPE>__material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
+Edit the `GENESIS` and `MSPID` parameters at the `./<TYPE>__material/config/node.config` file. `GENESIS` should be the path to the genesis block within the container. `MSPID` should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
 
 Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
@@ -199,7 +197,24 @@ cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore
 
 If you are familiar with the BFT-SMaRt library, you may have noticed that we are placing the keys associated to the Fabric deployment in the same place as the keys used by the library. This is because the ordering service is designed to make the library and the application share the same set of keys, instead of demanding developers to manage two independent set of keys.
 
-Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at /home/jcs/<TYPE>_material across all hosts and the chosen folder to place them at the containers is /bft-config/:
+To setup the number of ordering nodes present in the system and the number of Byzantine faults to withstands, you need to edit the `system.servers.num`, `system.servers.f`, and `system.initial.view` parameters in the `./<TYPE>__material/config/system.config` file. For instance, to tolerate a single Byzantine fault (which requires a total of 4 nodes), the aforementioned parameters would look as follows:
+
+```
+system.servers.num = 4
+system.servers.f = 1
+system.initial.view = 0,1,2,3
+```
+On the other hand, if you wish to withstand up to 3 Byzantine faults, the parameters would look as follows:
+
+```
+system.servers.num = 10
+system.servers.f = 3
+system.initial.view = 0,1,2,3,4,6,7,8,9
+```
+
+To configure the number of frontends present in the system, it suffices to generate the genesis block with the appropriate list in the `Orderer->Addresses` parameter in the `configtx.yaml` file (as previously mentioned). In addition, you can also configure the ordering service to tolerate either Byzantine faults or classic crash faults by setting the `system.bft` to `true` or `false`, respectively.
+
+Once this is done, you can supply these configuration files into the respective containers using volumes to incorporate them into the file system, and environment variables to force the container to adopt such configuration. Assuming that each configuration is located at `/home/jcs/<TYPE>_material` across all hosts and the chosen folder to place them at the containers is `/bft-config/`:
 
 ```
 #At the hosts for the ordering nodes

@@ -1,4 +1,4 @@
-You can quickly launch a HLF network, comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. These following instructions - as well as this README in general - assume you have entry-level knowledge of both docker and HLF. This setup uses the default 'SampleOrg' organization across all parties.
+You can quickly launch a HLF network, comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. The following instructions assume you have entry-level knowledge of both docker and Hyperledger Fabric. This setup uses the default 'SampleOrg' organization across all components in the network.
 
 ## 1. Create a new docker network named `bft_network`
 
@@ -116,7 +116,7 @@ This container includes the official examples available at the officiak HLF sour
 $ peer chaincode install -n example02 -v 1.0 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
 $ peer chaincode instantiate -o bft.frontend.1000:7050 -C channel47 -n example02 -v 1.0 -c '{"Args":["init","a","100","b","200"]}'
 ```
-## 8. Issue invocations and queries
+## 8. Issue invocations and queries  at `bft.cli.0`
 
 You can now perform queries and invocations to the chaincode:
 
