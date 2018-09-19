@@ -1,0 +1,637 @@
+{
+  "channel_group": {
+    "groups": {
+      "Application": {
+        "groups": {
+          "IBM": {
+            "mod_policy": "Admins",
+            "policies": {
+              "Admins": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "IBMMSP",
+                          "role": "ADMIN"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              },
+              "Readers": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "IBMMSP",
+                          "role": "MEMBER"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              },
+              "Writers": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "IBMMSP",
+                          "role": "MEMBER"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              }
+            },
+            "values": {
+              "MSP": {
+                "mod_policy": "Admins",
+                "value": {
+                  "config": {
+                    "admins": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUIvekNDQWFXZ0F3SUJBZ0lSQUlpNGRvODJoOElDTkhuNmkxcU1YY2t3Q2dZSUtvWkl6ajBFQXdJd1lURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhFREFPQmdOVkJBb1RCMmxpYlM1aVpuUXhFekFSQmdOVkJBTVRDbU5oTG1saWJTNWlablF3CkhoY05NVGd3T1RFek1qQTBOakEyV2hjTk1qZ3dPVEV3TWpBME5qQTJXakJTTVFzd0NRWURWUVFHRXdKVlV6RVQKTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5WVc1amFYTmpiekVXTUJRRwpBMVVFQXd3TlFXUnRhVzVBYVdKdExtSm1kREJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCS3NyCmhXMnVKWTJWdUlwQ1MvUXRsTzV4V2UvbUNTZ2hkbHlKc3hSRjVvamYvZlo2WkU0VWlGcnp2ZXl4RnNMRDdRazQKdm5tdUxreDhqVHBOUnhmakpweWpUVEJMTUE0R0ExVWREd0VCL3dRRUF3SUhnREFNQmdOVkhSTUJBZjhFQWpBQQpNQ3NHQTFVZEl3UWtNQ0tBSUw3czE2UXVqWW4vNnI1bUJYU0lQd3BxbGFxV3F4RGxnSEx2SEFILytsZ1NNQW9HCkNDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFEQnExNHI1UUw0WXl2UFFaaWh6MEx0VngxUzU4RG5tMDFlSlNrZzFtNUoKeHdJZ2FNMGszU01rOEM1ZXg3MWkvQSs0UVFaTExUQ3pyY1FvNExneUVZSnUveEE9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+                    ],
+                    "crypto_config": {
+                      "identity_identifier_hash_function": "SHA256",
+                      "signature_hash_family": "SHA2"
+                    },
+                    "name": "IBMMSP",
+                    "root_certs": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNJRENDQWNhZ0F3SUJBZ0lSQUpLN3dhVzdraVVqMTk3eWU1VnM3YWN3Q2dZSUtvWkl6ajBFQXdJd1lURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhFREFPQmdOVkJBb1RCMmxpYlM1aVpuUXhFekFSQmdOVkJBTVRDbU5oTG1saWJTNWlablF3CkhoY05NVGd3T1RFek1qQTBOakEyV2hjTk1qZ3dPVEV3TWpBME5qQTJXakJoTVFzd0NRWURWUVFHRXdKVlV6RVQKTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5WVc1amFYTmpiekVRTUE0RwpBMVVFQ2hNSGFXSnRMbUptZERFVE1CRUdBMVVFQXhNS1kyRXVhV0p0TG1KbWREQlpNQk1HQnlxR1NNNDlBZ0VHCkNDcUdTTTQ5QXdFSEEwSUFCR0wvam5vOHFTb05JeHF4OW11cDZNT2NFNzNSajhwK3R0OGZqeEd5cU1DSmI1dDMKZHVRa00ya0VLZlJBNFFKMk1nM25hWURzTUZNWWhKRnFkazFiTUhxalh6QmRNQTRHQTFVZER3RUIvd1FFQXdJQgpwakFQQmdOVkhTVUVDREFHQmdSVkhTVUFNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdLUVlEVlIwT0JDSUVJTDdzCjE2UXVqWW4vNnI1bUJYU0lQd3BxbGFxV3F4RGxnSEx2SEFILytsZ1NNQW9HQ0NxR1NNNDlCQU1DQTBnQU1FVUMKSVFDclMrTU40eWNLZDJZY1BrN2VpR1luQTlRdEVwSjBncmJ6cWZOTFJoWTdQUUlnZll3dnZvQjNlOUFOZE01VApKQ0FJWVJjMjNHdkxxbjZYY3ZISitWc3gyRk09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+                    ],
+                    "tls_root_certs": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNKVENDQWN1Z0F3SUJBZ0lRZTlPc25ZQ240c1pDbERqcGlNMUQrVEFLQmdncWhrak9QUVFEQWpCa01Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVFNQTRHQTFVRUNoTUhhV0p0TG1KbWRERVdNQlFHQTFVRUF4TU5kR3h6WTJFdWFXSnRMbUptCmREQWVGdzB4T0RBNU1UTXlNRFEyTURaYUZ3MHlPREE1TVRBeU1EUTJNRFphTUdReEN6QUpCZ05WQkFZVEFsVlQKTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaGJtTnBjMk52TVJBdwpEZ1lEVlFRS0V3ZHBZbTB1WW1aME1SWXdGQVlEVlFRREV3MTBiSE5qWVM1cFltMHVZbVowTUZrd0V3WUhLb1pJCnpqMENBUVlJS29aSXpqMERBUWNEUWdBRUlEN25vRWJSNHlPZnZNRG5rajU4WDFlL0gxbG9ZMUlyV09tUDZJVXIKWFNHb0h4akNMdHZucmNNUVd2NXM4NkRPU00wWWRHN0tGaFRDc1MwUVVOM1J6S05mTUYwd0RnWURWUjBQQVFILwpCQVFEQWdHbU1BOEdBMVVkSlFRSU1BWUdCRlVkSlFBd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFCklnUWd3elpQVk1CMjFFM2hFUEY1Zk1ySG1JbDBEdTNHWlordkJaN0hhemE1bkxRd0NnWUlLb1pJemowRUF3SUQKU0FBd1JRSWhBTnZWQU5pRmJ4VUZHQ0Q4MUFXM3liVzlWbXpadnRyaFliMjJvWjBaeTJ4Y0FpQjhOUWxHSEpVegpWMW5WSENGVE9mdkRuNmhwZ29Ibkp0MFN4cWJPTTJKMjNnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+                    ]
+                  },
+                  "type": 0
+                },
+                "version": "0"
+              }
+            },
+            "version": "0"
+          },
+          "LaSIGE": {
+            "mod_policy": "Admins",
+            "policies": {
+              "Admins": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "LaSIGEMSP",
+                          "role": "ADMIN"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              },
+              "Readers": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "LaSIGEMSP",
+                          "role": "MEMBER"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              },
+              "Writers": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "LaSIGEMSP",
+                          "role": "MEMBER"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              }
+            },
+            "values": {
+              "MSP": {
+                "mod_policy": "Admins",
+                "value": {
+                  "config": {
+                    "admins": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNCekNDQWEyZ0F3SUJBZ0lRTGtPem41M051VmZYK2JkWE84bmdFakFLQmdncWhrak9QUVFEQWpCbk1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVRNQkVHQTFVRUNoTUtiR0Z6YVdkbExtSm1kREVXTUJRR0ExVUVBeE1OWTJFdWJHRnphV2RsCkxtSm1kREFlRncweE9EQTVNVE15TURRMk1EWmFGdzB5T0RBNU1UQXlNRFEyTURaYU1GVXhDekFKQmdOVkJBWVQKQWxWVE1STXdFUVlEVlFRSUV3cERZV3hwWm05eWJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wYzJOdgpNUmt3RndZRFZRUUREQkJCWkcxcGJrQnNZWE5wWjJVdVltWjBNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBECkFRY0RRZ0FFd3pUc1kyOTBKcmNRS3dNSnpGN0Y3QmtNczd1L0RBMTAxbEExL3VzYm8rMlIrbHQrUGRwZkdhNnYKMWlGVk1WMGljY0hJL3hJc0taSzVPVEcweFFhaGQ2Tk5NRXN3RGdZRFZSMFBBUUgvQkFRREFnZUFNQXdHQTFVZApFd0VCL3dRQ01BQXdLd1lEVlIwakJDUXdJb0FnNy9rTjFWNGQvYTkzcVZ5SHlWSUxTOXBVVWVKSFoxZUMzSlJTClp6K2ZTWEF3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQU8zTkdYNEx1dWh2dURyRDY0QXZxUURpRy82L3cxWXIKUTFsYkpGM3g0MU8rQWlBaDEzOXR0b2FWM0JHYSthd2RIQnRoNnh4d3FaUDkvNFdXdVo3a0c4R0tjZz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+                    ],
+                    "crypto_config": {
+                      "identity_identifier_hash_function": "SHA256",
+                      "signature_hash_family": "SHA2"
+                    },
+                    "name": "LaSIGEMSP",
+                    "root_certs": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLekNDQWRHZ0F3SUJBZ0lRYnNDVW14Rk1wT1RQNzZOKzdQWWtZVEFLQmdncWhrak9QUVFEQWpCbk1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVRNQkVHQTFVRUNoTUtiR0Z6YVdkbExtSm1kREVXTUJRR0ExVUVBeE1OWTJFdWJHRnphV2RsCkxtSm1kREFlRncweE9EQTVNVE15TURRMk1EWmFGdzB5T0RBNU1UQXlNRFEyTURaYU1HY3hDekFKQmdOVkJBWVQKQWxWVE1STXdFUVlEVlFRSUV3cERZV3hwWm05eWJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wYzJOdgpNUk13RVFZRFZRUUtFd3BzWVhOcFoyVXVZbVowTVJZd0ZBWURWUVFERXcxallTNXNZWE5wWjJVdVltWjBNRmt3CkV3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFamRCa0I2VG1venFCQ2pjZDZSaGtxMnE5YWhsWCt1UXIKblBFTjIzRFFMZmNsN0JuT2tCSkszL0h1YzdURzdzaUZmMldlUUVUVU9vekFCRm4xZytvU25hTmZNRjB3RGdZRApWUjBQQVFIL0JBUURBZ0dtTUE4R0ExVWRKUVFJTUFZR0JGVWRKUUF3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFwCkJnTlZIUTRFSWdRZzcva04xVjRkL2E5M3FWeUh5VklMUzlwVVVlSkhaMWVDM0pSU1p6K2ZTWEF3Q2dZSUtvWkkKemowRUF3SURTQUF3UlFJaEFNRHBzbHlzZFR3Vlp2TW5Wb1hIZ0hJc09yRWw5L1lpMGxVMkMwRGhJWGk0QWlBaQo0bWF6ZjJXemNSN2xFeCtuZzFKV2VOODdUS3llT0l1YmxWdzJKampvaGc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+                    ],
+                    "tls_root_certs": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNNVENDQWRpZ0F3SUJBZ0lSQUxJaGR0VVRvQjRqa2x4eU1QZUM2NjR3Q2dZSUtvWkl6ajBFQXdJd2FqRUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhFekFSQmdOVkJBb1RDbXhoYzJsblpTNWlablF4R1RBWEJnTlZCQU1URUhSc2MyTmhMbXhoCmMybG5aUzVpWm5Rd0hoY05NVGd3T1RFek1qQTBOakEyV2hjTk1qZ3dPVEV3TWpBME5qQTJXakJxTVFzd0NRWUQKVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5WVc1agphWE5qYnpFVE1CRUdBMVVFQ2hNS2JHRnphV2RsTG1KbWRERVpNQmNHQTFVRUF4TVFkR3h6WTJFdWJHRnphV2RsCkxtSm1kREJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSG1PS2xOOUU2a1dla00rMGxVYWU1aXEKNGkvMGVKaTBYUW5DdVhUUldvWnBGS2t1azZaci9Xb0N3bXozVVhZK3JaZ2RBYkRLV091WUw5YTdhMzIrU1RxagpYekJkTUE0R0ExVWREd0VCL3dRRUF3SUJwakFQQmdOVkhTVUVDREFHQmdSVkhTVUFNQThHQTFVZEV3RUIvd1FGCk1BTUJBZjh3S1FZRFZSME9CQ0lFSU9zVnloTXZQb3BjanVyMEpsZ05SMER4TlQzdmRLWVBjWUZzbFFsVjdwb1QKTUFvR0NDcUdTTTQ5QkFNQ0EwY0FNRVFDSUJUZzlrNiswcjFLY2JMclFmNjBaeDhEamZKV1Y1WUJxQUFETWt6Wgo5d1RIQWlBL04yaUFrb2VNVlBIb2FWWVNtNzk3bmVGbjVhNlZBOTdEbC91VHdQcGo5dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+                    ]
+                  },
+                  "type": 0
+                },
+                "version": "0"
+              }
+            },
+            "version": "0"
+          }
+        },
+        "mod_policy": "Admins",
+        "policies": {
+          "Admins": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "MAJORITY",
+                "sub_policy": "Admins"
+              }
+            },
+            "version": "0"
+          },
+          "Readers": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "ANY",
+                "sub_policy": "Readers"
+              }
+            },
+            "version": "0"
+          },
+          "Writers": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "ANY",
+                "sub_policy": "Writers"
+              }
+            },
+            "version": "0"
+          }
+        },
+        "values": {
+          "ACLs": {
+            "mod_policy": "Admins",
+            "value": {
+              "acls": {
+                "cscc/GetConfigBlock": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "cscc/GetConfigTree": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "cscc/SimulateConfigTreeUpdate": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "event/Block": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "event/FilteredBlock": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "lscc/ChaincodeExists": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "lscc/GetChaincodeData": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "lscc/GetDeploymentSpec": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "lscc/GetInstantiatedChaincodes": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "peer/ChaincodeToChaincode": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "peer/Propose": {
+                  "policy_ref": "/Channel/Application/Writers"
+                },
+                "qscc/GetBlockByHash": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "qscc/GetBlockByNumber": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "qscc/GetBlockByTxID": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "qscc/GetChainInfo": {
+                  "policy_ref": "/Channel/Application/Readers"
+                },
+                "qscc/GetTransactionByID": {
+                  "policy_ref": "/Channel/Application/Readers"
+                }
+              }
+            },
+            "version": "0"
+          },
+          "Capabilities": {
+            "mod_policy": "Admins",
+            "value": {
+              "capabilities": {
+                "V1_2": {}
+              }
+            },
+            "version": "0"
+          }
+        },
+        "version": "1"
+      },
+      "Orderer": {
+        "groups": {
+          "Frontends": {
+            "mod_policy": "Admins",
+            "policies": {
+              "Admins": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "Frontends",
+                          "role": "ADMIN"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              },
+              "Readers": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "FrontendsMSP",
+                          "role": "MEMBER"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              },
+              "Writers": {
+                "mod_policy": "Admins",
+                "policy": {
+                  "type": 1,
+                  "value": {
+                    "identities": [
+                      {
+                        "principal": {
+                          "msp_identifier": "FrontendsMSP",
+                          "role": "MEMBER"
+                        },
+                        "principal_classification": "ROLE"
+                      }
+                    ],
+                    "rule": {
+                      "n_out_of": {
+                        "n": 1,
+                        "rules": [
+                          {
+                            "signed_by": 0
+                          }
+                        ]
+                      }
+                    },
+                    "version": 0
+                  }
+                },
+                "version": "0"
+              }
+            },
+            "values": {
+              "MSP": {
+                "mod_policy": "Admins",
+                "value": {
+                  "config": {
+                    "admins": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNEakNDQWJTZ0F3SUJBZ0lSQU5qcC8vQXJLU3pkTEhpRWFaalRSVEF3Q2dZSUtvWkl6ajBFQXdJd2F6RUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGVEFUQmdOVkJBb1RER1p5YjI1MFpXNWtMbUptZERFWU1CWUdBMVVFQXhNUFkyRXVabkp2CmJuUmxibVF1WW1aME1CNFhEVEU0TURreE16SXdORFl3TmxvWERUSTRNRGt4TURJd05EWXdObG93VnpFTE1Ba0cKQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVERWTmhiaUJHY21GdQpZMmx6WTI4eEd6QVpCZ05WQkFNTUVrRmtiV2x1UUdaeWIyNTBaVzVrTG1KbWREQlpNQk1HQnlxR1NNNDlBZ0VHCkNDcUdTTTQ5QXdFSEEwSUFCTTAzMGQvOUJ2WkpvR3A1cCtmbDUyNXNCYm42d1NwNVJtYmlCZFhKRHUxRTI0VDgKWDVseXlKUTVvcGZ1ZTN5YUpkNWp1dCtIS3l6N1FvTENiOEgxeGtxalRUQkxNQTRHQTFVZER3RUIvd1FFQXdJSApnREFNQmdOVkhSTUJBZjhFQWpBQU1Dc0dBMVVkSXdRa01DS0FJSWVINEFYRzYzYlVYa05oNFlzZ0RpVVpSTFJXCitpSmt4ekRydWxrak5hK1BNQW9HQ0NxR1NNNDlCQU1DQTBnQU1FVUNJUURCUGJpSWE3MmN5eHlUYjBYRFc2UG4KNmE4N0ZodnlhNGxFS1BtS0ZtRkUwd0lnSGVXWHhzUDZiRzBSSi9sMjh2elVYWDJDRkRyRjdvRnk2aGlreGdoVwoxMU09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+                    ],
+                    "crypto_config": {
+                      "identity_identifier_hash_function": "SHA256",
+                      "signature_hash_family": "SHA2"
+                    },
+                    "name": "FrontendsMSP",
+                    "root_certs": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNNakNDQWRtZ0F3SUJBZ0lRWnFZUlFwQW1WYk93c0pDQllPdTFiVEFLQmdncWhrak9QUVFEQWpCck1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVZNQk1HQTFVRUNoTU1abkp2Ym5SbGJtUXVZbVowTVJnd0ZnWURWUVFERXc5allTNW1jbTl1CmRHVnVaQzVpWm5Rd0hoY05NVGd3T1RFek1qQTBOakEyV2hjTk1qZ3dPVEV3TWpBME5qQTJXakJyTVFzd0NRWUQKVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5WVc1agphWE5qYnpFVk1CTUdBMVVFQ2hNTVpuSnZiblJsYm1RdVltWjBNUmd3RmdZRFZRUURFdzlqWVM1bWNtOXVkR1Z1ClpDNWlablF3V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPUFFNQkJ3TkNBQVJCb29lL0JOYmhONlFmallxYldRVmoKcDRkVTlsbnBqbi93cWdTeHpXeVB2VmY5YjRma0REeTU4SEJBUm5XcEEvSVFkajAyUWZUR2VFbzFiTG1SejJONgpvMTh3WFRBT0JnTlZIUThCQWY4RUJBTUNBYVl3RHdZRFZSMGxCQWd3QmdZRVZSMGxBREFQQmdOVkhSTUJBZjhFCkJUQURBUUgvTUNrR0ExVWREZ1FpQkNDSGgrQUZ4dXQyMUY1RFllR0xJQTRsR1VTMFZ2b2laTWN3NjdwWkl6V3YKanpBS0JnZ3Foa2pPUFFRREFnTkhBREJFQWlBMncybFZ5ZHFNTlRmdUVzTDE2eGNucS9GdGU2dzlqR1lleHhJcgphMGFLMEFJZ2NLaDZoM3VKeExCN21XcWx2dUM2NkNSNHVML2p0aHJTUGVDdzRXRmlhOFU9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+                    ],
+                    "tls_root_certs": [
+                      "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNPVENDQWQrZ0F3SUJBZ0lRSE9IUmhxL3VnWlN6d3cwNFY0STVJekFLQmdncWhrak9QUVFEQWpCdU1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVZNQk1HQTFVRUNoTU1abkp2Ym5SbGJtUXVZbVowTVJzd0dRWURWUVFERXhKMGJITmpZUzVtCmNtOXVkR1Z1WkM1aVpuUXdIaGNOTVRnd09URXpNakEwTmpBMldoY05Namd3T1RFd01qQTBOakEyV2pCdU1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVZNQk1HQTFVRUNoTU1abkp2Ym5SbGJtUXVZbVowTVJzd0dRWURWUVFERXhKMGJITmpZUzVtCmNtOXVkR1Z1WkM1aVpuUXdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQ0FBUkxVdnI2dmFUY2l4SUUKbDdKcTBTcEIySW9NWHFqV0dTRlFxSGtLaFJOQjJFLzkvS0ZhVUdYMWt5TFpWOEZJSkpRTHdPanI3UnNrd2kveQpXY284Sk10ZG8xOHdYVEFPQmdOVkhROEJBZjhFQkFNQ0FhWXdEd1lEVlIwbEJBZ3dCZ1lFVlIwbEFEQVBCZ05WCkhSTUJBZjhFQlRBREFRSC9NQ2tHQTFVZERnUWlCQ0RJZE9Geko0cWc1cVlmVjNxclBiZTJsTGRsalNyUytjVzQKdFptOVIvcDlZekFLQmdncWhrak9QUVFEQWdOSUFEQkZBaUVBNVF0cXpDTkkrSFhGc1pBVjBwaTF6bTV3MURpSgpNOTgzRmFpUEg5UG1GbFVDSUFSclAwZkpNYTFxWHJLTWhydHlWdGJHcWo4WXBQV1R1UEdwZDNydnN4UGsKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+                    ]
+                  },
+                  "type": 0
+                },
+                "version": "0"
+              }
+            },
+            "version": "0"
+          }
+        },
+        "mod_policy": "Admins",
+        "policies": {
+          "Admins": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "MAJORITY",
+                "sub_policy": "Admins"
+              }
+            },
+            "version": "0"
+          },
+          "BlockValidation": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "ANY",
+                "sub_policy": "Writers"
+              }
+            },
+            "version": "0"
+          },
+          "Readers": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "ANY",
+                "sub_policy": "Readers"
+              }
+            },
+            "version": "0"
+          },
+          "Writers": {
+            "mod_policy": "Admins",
+            "policy": {
+              "type": 3,
+              "value": {
+                "rule": "ANY",
+                "sub_policy": "Writers"
+              }
+            },
+            "version": "0"
+          }
+        },
+        "values": {
+          "BatchSize": {
+            "mod_policy": "Admins",
+            "value": {
+              "absolute_max_bytes": 10485760,
+              "max_message_count": 10,
+              "preferred_max_bytes": 524288
+            },
+            "version": "0"
+          },
+          "BatchTimeout": {
+            "mod_policy": "Admins",
+            "value": {
+              "timeout": "2s"
+            },
+            "version": "0"
+          },
+          "Capabilities": {
+            "mod_policy": "Admins",
+            "value": {
+              "capabilities": {
+                "V1_1": {}
+              }
+            },
+            "version": "0"
+          },
+          "ChannelRestrictions": {
+            "mod_policy": "Admins",
+            "version": "0"
+          },
+          "ConsensusType": {
+            "mod_policy": "Admins",
+            "value": {
+              "type": "solo"
+            },
+            "version": "0"
+          }
+        },
+        "version": "0"
+      }
+    },
+    "mod_policy": "Admins",
+    "policies": {
+      "Admins": {
+        "mod_policy": "Admins",
+        "policy": {
+          "type": 3,
+          "value": {
+            "rule": "MAJORITY",
+            "sub_policy": "Admins"
+          }
+        },
+        "version": "0"
+      },
+      "Readers": {
+        "mod_policy": "Admins",
+        "policy": {
+          "type": 3,
+          "value": {
+            "rule": "ANY",
+            "sub_policy": "Readers"
+          }
+        },
+        "version": "0"
+      },
+      "Writers": {
+        "mod_policy": "Admins",
+        "policy": {
+          "type": 3,
+          "value": {
+            "rule": "ANY",
+            "sub_policy": "Writers"
+          }
+        },
+        "version": "0"
+      }
+    },
+    "values": {
+      "BlockDataHashingStructure": {
+        "mod_policy": "Admins",
+        "value": {
+          "width": 4294967295
+        },
+        "version": "0"
+      },
+      "Capabilities": {
+        "mod_policy": "Admins",
+        "value": {
+          "capabilities": {
+            "V1_1": {}
+          }
+        },
+        "version": "0"
+      },
+      "Consortium": {
+        "mod_policy": "Admins",
+        "value": {
+          "name": "BFTConsortium"
+        },
+        "version": "0"
+      },
+      "HashingAlgorithm": {
+        "mod_policy": "Admins",
+        "value": {
+          "name": "SHA256"
+        },
+        "version": "0"
+      },
+      "OrdererAddresses": {
+        "mod_policy": "/Channel/Orderer/Admins",
+        "value": {
+          "addresses": [
+            "1000.frontend.bft:7050"
+          ]
+        },
+        "version": "0"
+      }
+    },
+    "version": "0"
+  },
+  "sequence": "1"
+}
