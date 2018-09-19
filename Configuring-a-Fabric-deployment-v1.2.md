@@ -217,7 +217,7 @@ Organizations:
 ```
 _You can download the file represented above [here](configuration-material/v1.2/configtx.yaml)._
 
-Notice that the Writers policy for the OrderingNodes organization uses the rule `"AND('NodesMSP.member','NodesMSP.member')"`. This is done to make committing peers to demand blocks to include 2 signatures from the ordering nodes when the `BlockValidation` policy hierarchy is evaluated. This is because, since we are dealing with Byzantine faults, a single block signature does not suffice. Since this particular example is designed to withstand a single Byzantine fault (f=1), we set the policy to demand f+1 signatures. 
+Notice that the `Writers` policy for the `OrderingNodes` organization uses the rule `"AND('NodesMSP.member','NodesMSP.member')"`. This is done to make committing peers to demand blocks to include 2 signatures from the ordering nodes when the `BlockValidation` policy hierarchy is evaluated. This is because, since we are dealing with Byzantine faults, a single block signature does not suffice. Since this particular example is designed to withstand a single Byzantine fault (f=1), we set the policy to demand f+1 signatures. 
 
 As was already mentioned in the quick start guide, the genesis block must be created using the `configtxgen` tool provided the bftsmart/fabric-tools image.
 
@@ -268,10 +268,10 @@ Once this is done, you can supply these configuration files into the respective 
 
 ```
 #At the hosts for the ordering nodes
-$ docker run -i -t --rm --network=bft_network --name=<NODE ID>.node.bft -e NODE_CONFIG_DIR=/bft-config/config/ -v /home/jcs/orderingnode_material/:/bft-config/  bftsmart/fabric-orderingnode:x86_64-1.1.1 <NODE ID>
+$ docker run -i -t --rm --network=bft_network --name=<NODE ID>.node.bft -e NODE_CONFIG_DIR=/bft-config/config/ -v /home/jcs/orderingnode_material/:/bft-config/  bftsmart/fabric-orderingnode:amd64-1.2.0 <NODE ID>
 
 #At the hosts for the frontends
-$ docker run -i -t --rm --network=bft_network --name=<FRONTEND ID>.frontend.bft -e FRONTEND_CONFIG_DIR=/bft-config/config/ -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/frontend_material/:/bft-config/  bftsmart/fabric-frontend:x86_64-1.1.1 <FRONTEND ID>
+$ docker run -i -t --rm --network=bft_network --name=<FRONTEND ID>.frontend.bft -e FRONTEND_CONFIG_DIR=/bft-config/config/ -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/frontend_material/:/bft-config/  bftsmart/fabric-frontend:amd64-1.2.0 <FRONTEND ID>
 ```
 ## Peers
 
@@ -290,7 +290,7 @@ peer:
 And be deployed as follows:
 
 ```
-$ docker create -i -t --rm --network=bridge --name=<ID>.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
+$ docker create -i -t --rm --network=bridge --name=<ID>.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:amd64-1.2.0
 
 $ docker network connect bft_network <ID>.peer.<ORG>.bft
 
@@ -313,12 +313,13 @@ peer:
 And the deployment looks like:
 
 ```
-docker run -i -t --rm --network=bft_network -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/cli_material/:/bft-config/ -e CORE_PEER_ADDRESS=<ID>.peer.<ORG>.bft:7051 bftsmart/fabric-tools:x86_64-1.1.1
+docker run -i -t --rm --network=bft_network -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/cli_material/:/bft-config/ -e CORE_PEER_ADDRESS=<ID>.peer.<ORG>.bft:7051 bftsmart/fabric-tools:amd64-1.2.0
 ```
 
-If you expect to create the channel creation transaction and the achor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier. However, keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`:
+If you expect to create the channel creation transaction and the anchor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier:
 
 ```
+Organizations:
 
     - &LaSIGE
 
@@ -328,7 +329,18 @@ If you expect to create the channel creation transaction and the achor peer tran
 
         MSPDir: /bft-config/fabric/LaSIGE/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.admin')"
 
         AnchorPeers:
 
@@ -343,10 +355,24 @@ If you expect to create the channel creation transaction and the achor peer tran
 
         MSPDir: /bft-config/fabric/IBM/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('IBMMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('IBMMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('IBMMSP.admin')"
 
         AnchorPeers:
 
             - Host: 0.peer.ibm.bft
               Port: 7051
 ```
+_You can download the file represented above [here](configuration-material/v1.2/os-config/ibmadmin/fabric/configtx.yaml)._
+
+Keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`.

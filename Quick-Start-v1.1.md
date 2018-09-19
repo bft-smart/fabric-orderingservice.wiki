@@ -108,6 +108,15 @@ You should now have a file named "channel47.block" in your current directory of 
 $ peer channel join -b channel47.block
 ```
 
+Once the peer receives the blockchain for the channel, you may notice the following output at its terminal:
+
+```
+2018-xx-xx xx:xx:xx.xxx UTC [protoutils] ValidateTransaction -> ERRO 083 validateCommonHeader returns err invalid nonce specified in the header
+2018-xx-xx xx:xx:xx.xxx UTC [committer/txvalidator] validateTx -> ERRO 084 Invalid transaction with index 0
+2018-xx-xx xx:xx:xx.xxx UTC [valimpl] preprocessProtoBlock -> WARN 087 Channel [channel47]: Block [1] Transaction index [0] TxId [] marked as invalid by committer. Reason code [BAD_COMMON_HEADER]
+```
+This happens because the peer is trying to validate the signature of configuration envelopes created by the ordering nodes, but such signature is not included. This is due to the fact that the envelope structure is generated at correct ordering nodes, but since the structure only supports a single signature, they cannot be included. However, since this verification is done for audit purposes and the blocks are still correctly signed, they are still appended to the chain. Moreover, this scenario only occurs for reconfiguration transactions, since the ordering nodes need to create a new configuration tree, as well as generate a new envelope containing the updated tree. Since regular transactions do not require the ordering nodes to create their own envelopes, this error does not occur for regular transactions.
+
 ## 7. Install and instantiate chaincode
 
 This container includes the official examples available at the officiak HLF source code. Install and instantiate the following  example chaincode:
