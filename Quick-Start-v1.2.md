@@ -1,4 +1,4 @@
-You can quickly launch a HLF network, comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. These following instructions - as well as this README in general - assume you have entry-level knowledge of both docker and HLF. This setup uses the default 'SampleOrg' organization across all parties.
+You can quickly launch a HLF v1.2 network comprised of 4 ordering nodes, 2 frontends, and 2 peers by following the steps described bellow. These following instructions - as well as this README in general - assume you have entry-level knowledge of both docker and HLF. This setup uses the default 'SampleOrg' organization across all parties.
 
 ## 1. Create a new docker network named `bft_network`
 
@@ -31,17 +31,17 @@ Finally, at every other host other than the manager, execute the `docker swarm j
 Execute the commands bellow in the same order (each one from a different terminal):
 
 ```
-$ docker run -i -t --rm --network=bft_network --name=bft.node.0 bftsmart/fabric-orderingnode:x86_64-1.1.1 0
-$ docker run -i -t --rm --network=bft_network --name=bft.node.1 bftsmart/fabric-orderingnode:x86_64-1.1.1 1
-$ docker run -i -t --rm --network=bft_network --name=bft.node.2 bftsmart/fabric-orderingnode:x86_64-1.1.1 2
-$ docker run -i -t --rm --network=bft_network --name=bft.node.3 bftsmart/fabric-orderingnode:x86_64-1.1.1 3
+$ docker run -i -t --rm --network=bft_network --name=bft.node.0 bftsmart/fabric-orderingnode:amd64-1.2.0 0
+$ docker run -i -t --rm --network=bft_network --name=bft.node.1 bftsmart/fabric-orderingnode:amd64-1.2.0 1
+$ docker run -i -t --rm --network=bft_network --name=bft.node.2 bftsmart/fabric-orderingnode:amd64-1.2.0 2
+$ docker run -i -t --rm --network=bft_network --name=bft.node.3 bftsmart/fabric-orderingnode:amd64-1.2.0 3
 ```
 
 Ordering nodes need to be started from the one with the lowest ID to the one with the highest. Once all ordering nodes have outputed `-- Ready to process operations`, the frontends can also start:
 
 ```
-$ docker run -i -t --rm --network=bft_network --name=bft.frontend.1000 bftsmart/fabric-frontend:x86_64-1.1.1 1000
-$ docker run -i -t --rm --network=bft_network --name=bft.frontend.2000 bftsmart/fabric-frontend:x86_64-1.1.1 2000
+$ docker run -i -t --rm --network=bft_network --name=bft.frontend.1000 bftsmart/fabric-frontend:amd64-1.2.0 1000
+$ docker run -i -t --rm --network=bft_network --name=bft.frontend.2000 bftsmart/fabric-frontend:amd64-1.2.0 2000
 ```
 
 ## 3. Start the peers
@@ -51,20 +51,20 @@ At this juncture, we can use the official peer image provided by the Hyperledger
 * If you have created a network with the bridge driver, this commands suffices:
 
 ```
-$ docker run -i -t --rm --network=bft_network -v /var/run/:/var/run/ --name=bft.peer.0 hyperledger/fabric-peer:x86_64-1.1.1
-$ docker run -i -t --rm --network=bft_network -v /var/run/:/var/run/ --name=bft.peer.1 hyperledger/fabric-peer:x86_64-1.1.1
+$ docker run -i -t --rm --network=bft_network -v /var/run/:/var/run/ --name=bft.peer.0 hyperledger/fabric-peer:amd64-1.2.0
+$ docker run -i -t --rm --network=bft_network -v /var/run/:/var/run/ --name=bft.peer.1 hyperledger/fabric-peer:amd64-1.2.0
 ```
 
-* If instead you created a swarm network, we first need to deal with an idiosyncrasy that manisfests when using the swarm driver with a peer container. If we used the command above, the peer would be prone to block/timeout its execution when eventually a client tries to instantiate some chaincode. The way we found to avoid this issue, is to first connect the peer's container with the bridge driver and next with the swarm driver:
+* If instead you created a swarm network, we first need to deal with an idiosyncrasy that manifests when using the swarm driver with a peer container. If we used the command above, the peer would be prone to block/timeout its execution when eventually a client tries to instantiate some chaincode. The way we found to avoid this issue, is to first connect the peer's container with the bridge driver and next with the swarm driver:
 
 ```
 #Start bft.peer.0
-$ docker create -i -t --rm --network=bridge -v /var/run/:/var/run/ --name=bft.peer.0 hyperledger/fabric-peer:x86_64-1.1.1
+$ docker create -i -t --rm --network=bridge -v /var/run/:/var/run/ --name=bft.peer.0 hyperledger/fabric-peer:amd64-1.2.0
 $ docker network connect bft_network bft.peer.0
 $ docker start -a bft.peer.0
 
 #Start bft.peer.1
-$ docker create -i -t --rm --network=bridge -v /var/run/:/var/run/ --name=bft.peer.1 hyperledger/fabric-peer:x86_64-1.1.1
+$ docker create -i -t --rm --network=bridge -v /var/run/:/var/run/ --name=bft.peer.1 hyperledger/fabric-peer:amd64-1.2.0
 $ docker network connect bft_network bft.peer.1
 $ docker start -a bft.peer.1
 ```
@@ -74,11 +74,11 @@ $ docker start -a bft.peer.1
 We will create 2 clients, each one configured to contact a different peer as its endpoint. To do this, we will instead use the image from our own repository:
 
 ```
-$ docker run -i -t --rm --network=bft_network --name=bft.cli.0 -e CORE_PEER_ADDRESS=bft.peer.0:7051 bftsmart/fabric-tools:x86_64-1.1.1
-$ docker run -i -t --rm --network=bft_network --name=bft.cli.1 -e CORE_PEER_ADDRESS=bft.peer.1:7051 bftsmart/fabric-tools:x86_64-1.1.1
+$ docker run -i -t --rm --network=bft_network --name=bft.cli.0 -e CORE_PEER_ADDRESS=bft.peer.0:7051 bftsmart/fabric-tools:amd64-1.2.0
+$ docker run -i -t --rm --network=bft_network --name=bft.cli.1 -e CORE_PEER_ADDRESS=bft.peer.1:7051 bftsmart/fabric-tools:amd64-1.2.0
 ```
 
-You can also use the official client image (`hyperledger/fabric-tools:x86_64-1.1.1`), but the one provided by us is already configured for this demontration. More importantly, you will also need to use the `configtxgen` tool provided with this image if you decide to setup another network different than the one configured in our images.
+You can also use the official client image (`hyperledger/fabric-tools:amd64-1.2.0`), but the one provided by us is already configured for this demontration. More importantly, you will also need to use the `configtxgen` tool provided with this image if you decide to setup another network different than the one configured in our images.
 
 You have now the whole network booted up, using the `SampleOrg` organization for both clients, peers, and the ordering service.
 
@@ -113,21 +113,21 @@ $ peer channel join -b channel47.block
 This container includes the official examples available at the officiak HLF source code. Install and instantiate the following  example chaincode:
 
 ```
-$ peer chaincode install -n example02 -v 1.0 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
-$ peer chaincode instantiate -o bft.frontend.1000:7050 -C channel47 -n example02 -v 1.0 -c '{"Args":["init","a","100","b","200"]}'
+$ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/example02/cmd
+$ peer chaincode instantiate -o bft.frontend.1000:7050 -C channel47 -n example02 -v 1.2 -c '{"Args":["init","a","100","b","200"]}'
 ```
 ## 8. Issue invocations and queries
 
 You can now perform queries and invocations to the chaincode:
 
 ```
-$ peer chaincode query -C channel47 -n example02 -v 1.0 -c '{"Args":["query","a"]}'
+$ peer chaincode query -C channel47 -n example02 -c '{"Args":["query","a"]}'
 
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 001 Using default escc
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 002 Using default vscc
 Query Result: 100
 
-$ peer chaincode invoke -C channel47 -n example02 -v 1.0 -c '{"Args":["invoke","a","b","10"]}'
+$ peer chaincode invoke -C channel47 -n example02 -c '{"Args":["invoke","a","b","10"]}'
 
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] InitCmdFactory -> INFO 001 Get chain(channel47) orderer endpoint: 172.17.0.6:7050
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 002 Using default escc
@@ -135,7 +135,7 @@ $ peer chaincode invoke -C channel47 -n example02 -v 1.0 -c '{"Args":["invoke","
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] chaincodeInvokeOrQuery -> INFO 004 Chaincode invoke successful. result: status:200 
 2018-xx-xx xx:xx:xx.xx UTC [main] main -> INFO 005 Exiting.....
 
-$ peer chaincode query -C channel47 -n example02 -v 1.0 -c '{"Args":["query","a"]}'
+$ peer chaincode query -C channel47 -n example02 -c '{"Args":["query","a"]}'
 
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 001 Using default escc
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 002 Using default vscc
@@ -163,7 +163,7 @@ $ peer channel join -b channel47.block
 After the peer as fetched the ledger from one of the frontends, you can install the chaincode:
 
 ```
-$ peer chaincode install -n example02 -v 1.0 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
+$ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
 ```
 
 Notice that since the chaincode is already instantiated at channel47, we do not need to explicitly instantiate it again.
@@ -171,7 +171,7 @@ Notice that since the chaincode is already instantiated at channel47, we do not 
 You can now observe the effects of the invocation issue at `bft.cli.0`:
 
 ```
-$ peer chaincode query -C channel47 -n example02 -v 1.0 -c '{"Args":["query","a"]}'
+$ peer chaincode query -C channel47 -n example02 -c '{"Args":["query","a"]}'
 
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 001 Using default escc
 2018-xx-xx xx:xx:xx.xx UTC [chaincodeCmd] checkChaincodeCmdParams -> INFO 002 Using default vscc
