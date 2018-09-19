@@ -290,7 +290,7 @@ peer:
 And be deployed as follows:
 
 ```
-$ docker create -i -t --rm --network=bridge --name=<ID>.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:x86_64-1.1.1
+$ docker create -i -t --rm --network=bridge --name=<ID>.peer.lasige.bft -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/peer_material/:/bft-config/ -v /var/run/:/var/run/  hyperledger/fabric-peer:amd64-1.2.0
 
 $ docker network connect bft_network <ID>.peer.<ORG>.bft
 
@@ -313,12 +313,13 @@ peer:
 And the deployment looks like:
 
 ```
-docker run -i -t --rm --network=bft_network -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/cli_material/:/bft-config/ -e CORE_PEER_ADDRESS=<ID>.peer.<ORG>.bft:7051 bftsmart/fabric-tools:x86_64-1.1.1
+docker run -i -t --rm --network=bft_network -e FABRIC_CFG_PATH=/bft-config/fabric/ -v /home/jcs/cli_material/:/bft-config/ -e CORE_PEER_ADDRESS=<ID>.peer.<ORG>.bft:7051 bftsmart/fabric-tools:amd64-1.2.0
 ```
 
-If you expect to create the channel creation transaction and the achor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier. However, keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`:
+If you expect to create the channel creation transaction and the anchor peer transaction with the container, you should also include a `configtx.yaml` file like the one described earlier:
 
 ```
+Organizations:
 
     - &LaSIGE
 
@@ -328,7 +329,18 @@ If you expect to create the channel creation transaction and the achor peer tran
 
         MSPDir: /bft-config/fabric/LaSIGE/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.admin')"
 
         AnchorPeers:
 
@@ -343,10 +355,24 @@ If you expect to create the channel creation transaction and the achor peer tran
 
         MSPDir: /bft-config/fabric/IBM/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('IBMMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('IBMMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('IBMMSP.admin')"
 
         AnchorPeers:
 
             - Host: 0.peer.ibm.bft
               Port: 7051
 ```
+_You can download the file represented above [here](configuration-material/v1.2/os-config/ibmadmin/fabric/configtx.yaml)._
+
+Keep in mind to update the `MspDir` parameter to a valid path within the container such as `/bft-config/fabric/<ORG>/msp`.
