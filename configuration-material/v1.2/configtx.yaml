@@ -440,22 +440,6 @@ Channel: &ChannelDefaults
 ################################################################################
 Profiles:
 
-    SoloGenesis:
-        <<: *ChannelDefaults
-        Orderer:
-            <<: *OrdererDefaults
-            OrdererType: solo
-            Addresses:
-                - 1000.frontend.bft:7050
-
-            Organizations:
-                - *Frontends
-        Consortiums:
-            BFTConsortium:
-                Organizations:
-                    - *LaSIGE
-                    - *IBM
-
     BFTGenesis:
         <<: *ChannelDefaults
         Orderer:
