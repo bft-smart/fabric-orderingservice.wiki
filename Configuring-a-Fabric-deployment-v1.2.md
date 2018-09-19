@@ -82,14 +82,20 @@ $ ls crypto-config/peerOrganizations/ibm.bft/users/
 Admin@ibm.bft  User1@ibm.bft
 ```
 
-The respective `configtx.yaml` file to generate the genesis block should be:
+The profiles to be included in the `configtx.yaml` file used to generate the genesis block should be:
 
 ```
 Profiles:
 
     BFTGenesis:
+        <<: *ChannelDefaults
         Orderer:
             <<: *OrdererDefaults
+            OrdererType: bftsmart
+            Addresses:
+                - 1000.frontend.bft:7050
+                - 2000.frontend.bft:7050
+
             Organizations:
                 - *OrderingNodes
                 - *Frontends
@@ -106,7 +112,12 @@ Profiles:
             Organizations:
                 - *LaSIGE
                 - *IBM
+```
+An important detail is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
 
+Moreover, the organizations should be specified as follows:
+
+```
 Organizations:
 
     - &OrderingNodes
@@ -117,7 +128,18 @@ Organizations:
 
         MSPDir: crypto-config/ordererOrganizations/node.bft/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('NodesMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "AND('NodesMSP.member','NodesMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('NodesMSP.admin')"
 
     - &Frontends
 
@@ -127,7 +149,18 @@ Organizations:
 
         MSPDir: crypto-config/ordererOrganizations/frontend.bft/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('FrontendsMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('FrontendsMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('Frontends.admin')"
 
     - &LaSIGE
 
@@ -137,7 +170,18 @@ Organizations:
 
         MSPDir: crypto-config/peerOrganizations/lasige.bft/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('LaSIGEMSP.admin')"
 
         AnchorPeers:
 
@@ -152,39 +196,30 @@ Organizations:
 
         MSPDir: crypto-config/peerOrganizations/ibm.bft/msp
 
-        AdminPrincipal: Role.MEMBER
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('IBMMSP.member')"
+
+            Writers:
+                Type: Signature
+                Rule: "OR('IBMMSP.member')"
+
+            Admins:
+                Type: Signature
+                Rule: "OR('IBMMSP.admin')"
 
         AnchorPeers:
 
             - Host: 0.peer.ibm.bft
               Port: 7051
 
-Orderer: &OrdererDefaults
-
-    OrdererType: bftsmart
-
-    Addresses:
-        - 1000.frontend.bft:7050
-        - 2000.frontend.bft:7050
-
-    BatchTimeout: 2s
-
-    BatchSize:
-
-        MaxMessageCount: 10
-
-        AbsoluteMaxBytes: 98 MB
-
-        PreferredMaxBytes: 512 KB
-
-    Organizations:
-
-Application: &ApplicationDefaults
-
-    Organizations:
 ```
+_You can download the file represented above [here](configuration-material/v1.2/configtx.yaml)._
 
-As was already mentioned in the quick start guide, the genesis block must be created using the configtxgen tool provided the bftsmart/fabric-tools image. Another important detail is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
+Notice that the Writers policy for the OrderingNodes organization uses the rule `"AND('NodesMSP.member','NodesMSP.member')"`. This is done to make committing peers to demand blocks to include 2 signatures from the ordering nodes when the `BlockValidation` policy hierarchy is evaluated. This is because, since we are dealing with Byzantine faults, a single block signature does not suffice. Since this particular example is designed to withstand a single Byzantine fault (f=1), we set the policy to demand f+1 signatures. 
+
+As was already mentioned in the quick start guide, the genesis block must be created using the `configtxgen` tool provided the bftsmart/fabric-tools image.
 
 ## Ordering Nodes and Frontends
 

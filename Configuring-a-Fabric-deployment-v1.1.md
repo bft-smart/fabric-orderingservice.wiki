@@ -184,6 +184,7 @@ Application: &ApplicationDefaults
 
     Organizations:
 ```
+_You can download the file represented above [here](configuration-material/v1.1/configtx.yaml)._
 
 As was already mentioned in the quick start guide, the genesis block must be created using the configtxgen tool provided the bftsmart/fabric-tools image. Another important detail is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
 
