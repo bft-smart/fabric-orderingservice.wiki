@@ -108,7 +108,7 @@ You should now have a file named "channel47.block" in your current directory of 
 $ peer channel join -b channel47.block
 ```
 
-Once the peer receives the blockchain for channel `channel47`, you may notice the following output at its terminal:
+Once the peer receives the blockchain for the channel, you may notice the following output at its terminal:
 
 ```
 2018-xx-xx xx:xx:xx.xxx UTC [protoutils] ValidateTransaction -> ERRO 083 validateCommonHeader returns err invalid nonce specified in the header
