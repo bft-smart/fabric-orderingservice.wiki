@@ -1,8 +1,8 @@
 ### **[Overview](Overview)**
 ***
 ### **[Quick start](Quick-start)**
-* **[v1.1](quick-start/Quick-start-v1.1)**
-* **[v1.2](quick-start/Quick-start-v1.2)**
+* **[v1.1](Quick-start-v1.1)**
+* **[v1.2](Quick-start-v1.2)**
 ***
 ### **[Configuring a deployment](Configuring-a-Fabric-deployment)**
 ***
