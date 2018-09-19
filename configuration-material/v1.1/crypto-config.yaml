@@ -35,6 +35,7 @@ PeerOrgs:
 
   - Name: LaSIGE
     Domain: lasige.bft
+    EnableNodeOUs: true
     Template:
 
       Count: 2
@@ -45,6 +46,7 @@ PeerOrgs:
 
   - Name: IBM
     Domain: ibm.bft
+    EnableNodeOUs: true
     Template:
 
       Count: 2

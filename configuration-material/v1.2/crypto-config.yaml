@@ -28,7 +28,6 @@ OrdererOrgs:
       - Hostname: 1000
       - Hostname: 2000
 
-
 # ---------------------------------------------------------------------------
 # "PeerOrgs" - Organizations for the endorsing/comitting peers
 # ---------------------------------------------------------------------------
@@ -53,7 +52,5 @@ PeerOrgs:
       Count: 2
       Hostname: "{{.Index}}.peer"
 
-
     Users:
       Count: 1
-
