@@ -1,12 +1,17 @@
-To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service. Moreover, it is assumed you have entry-level knowledge of both docker and Hyperledger Fabric and that you have already gone through the [quick start guide](Quick-start).
+To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service. Moreover, it is assumed you have entry-level knowledge of both docker and Hyperledger Fabric and that you have already gone through the [quick start guide](Quick-start-v1.2).
 
 ## Fabric's crypto material
 
 The first thing to do is to create the crypto material for the organizations and the genesis block for the system channel. You will need to use the official `cryptogen` tool and the `configtxgen` tool provided by us. You can access these tools from within a `bftsmart/fabric-tools` container (or alternatively, by copying the tool from the container to your machine). You should create organizations for both the ordering service and for the peers that will run chaincodes. In the case of the ordering service, there should be created one organization for the ordering nodes and other for the frontends. An example configuration file for such setup is:
-
 ```
+# ---------------------------------------------------------------------------
+# "OrdererOrgs" - Organizations associated with the ordering service
+# ---------------------------------------------------------------------------
 OrdererOrgs:
 
+  # ---------------------------------------------------------------------------
+  # Ordering nodes
+  # ---------------------------------------------------------------------------
   - Name: OrderingNodes
 
     Domain: node.bft
@@ -16,6 +21,9 @@ OrdererOrgs:
       Count: 4
       Hostname: "{{.Index}}"
 
+  # ---------------------------------------------------------------------------
+  # Frontends
+  # ---------------------------------------------------------------------------
   - Name: Frontends
     Domain: frontend.bft
 
@@ -23,10 +31,14 @@ OrdererOrgs:
       - Hostname: 1000
       - Hostname: 2000
 
+# ---------------------------------------------------------------------------
+# "PeerOrgs" - Organizations for the endorsing/committing peers
+# ---------------------------------------------------------------------------
 PeerOrgs:
 
   - Name: LaSIGE
     Domain: lasige.bft
+    EnableNodeOUs: true
     Template:
 
       Count: 2
@@ -37,6 +49,7 @@ PeerOrgs:
 
   - Name: IBM
     Domain: ibm.bft
+    EnableNodeOUs: true
     Template:
 
       Count: 2
@@ -45,6 +58,8 @@ PeerOrgs:
     Users:
       Count: 1
 ```
+_You can download the file represented above [here](configuration-material/v1.2/crypto-config.yaml)._
+
 Using the example above, the `cryptogen` tool will generate certificates and private keys for the organizations OrderingNodes (comprised of 4 ordering nodes), Frontends (comprised of 2 frontends), LaSIGE, and IBM (each one comprised of 2 peers and a single client besides the administrator). The generated crypto material will look like as follows:
 
 ```
