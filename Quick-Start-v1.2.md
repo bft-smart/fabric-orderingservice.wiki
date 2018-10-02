@@ -174,7 +174,7 @@ $ peer channel join -b channel47.block
 After the peer as fetched the ledger from one of the frontends, you can install the chaincode:
 
 ```
-$ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
+$ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/example02/cmd
 ```
 
 Notice that since the chaincode is already instantiated at channel47, we do not need to explicitly instantiate it again.
