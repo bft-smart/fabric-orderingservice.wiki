@@ -1,12 +1,14 @@
 If you need to fiddle with the code outside of any docker container, read the page explaining [how to compile the code](Compiling) before proceeding with these instructions.
 
+Make also sure to set the `$FABRIC_CFG_PATH` environment variable to the absolute path of the `./sampleconfig` directory of the fork. You should be able to do this by typing `export FABRIC_CFG_PATH=$GOPATH/src/github.com/hyperledger/fabric/sampleconfig/` in the command line. If you are using multiple terminals, you might need to type this command in each one of them.
+
 ## Launching 4 ordering nodes and a single frontend
 
 The first step is to generate the genesis block for the ordering service. Generate the block as follows:
 
 ```
 cd $GOPATH/src/github.com/hyperledger/fabric/
-./build/bin/configtxgen -profile SampleSingleMSPBFTsmart -channelID <system channel ID> -outputBlock <path to genesis file>
+./.build/bin/configtxgen -profile SampleSingleMSPBFTsmart -channelID <system channel ID> -outputBlock <path to genesis file>
 ```
 
 The `<path to genesis file>` argument should match both the absolute path in the `GenesisFile` parameter in the `General` section in of the `./fabric/sampleconfig/orderer.yaml` configuration file and the `GENESIS` parameter in the `./hyperledger-bftmart/config/node.config`. Keep in mind that in the case of this ordering service, the `GenesisMethod` parameter must always be set to `file`. Otherwise the frontends will generate genesis blocks distinct from the one loaded by the ordering node, thus leading to inconsistencies.
@@ -42,7 +44,7 @@ The first argument is the ID of the frontend, and it should match one of the IDs
 You can now launch the Go component as follows:
 
 ```
-./build/bin/orderer start
+./.build/bin/orderer start
 ```
 
 ## Running the example chaincode
@@ -51,8 +53,8 @@ To execute an example chaincode using this ordering service, generate the rest o
 
 ```
 cd $GOPATH/src/github.com/hyperledger/fabric/
-./build/bin/configtxgen -profile SampleSingleMSPChannel -outputCreateChannelTx <path to channel creation tx> -channelID <channel ID>
-./build/bin/configtxgen -profile SampleSingleMSPChannel -outputAnchorPeersUpdate <path to anchor peer update tx> -channelID <channel ID> -asOrg SampleOrg
+./.build/bin/configtxgen -profile SampleSingleMSPChannel -outputCreateChannelTx <path to channel creation tx> -channelID <channel ID>
+./.build/bin/configtxgen -profile SampleSingleMSPChannel -outputAnchorPeersUpdate <path to anchor peer update tx> -channelID <channel ID> -asOrg SampleOrg
 ```
 
 Note that the channel ID that you use for generating the channel creation transaction must be different that the one used to generate the genesis block. When creating the genesis block, you specify the ID for the *system channel*, whereas when generating the channel creating transaction, you are going to request a new *normal channel* to be created.
@@ -60,23 +62,23 @@ Note that the channel ID that you use for generating the channel creation transa
 With the ordering service bootstrapped, you can now launch an endorsing peer. To do so, make sure that the `fileSystemPath` parameter of the `peer` section in the `./sampleconfig/core.yaml` configuration file is set to a directory where you have write previledges. Following this, start the endorsing peer process by executing:
 
 ```
-./build/bin/peer node start
+./.build/bin/peer node start
 
 ```
 
 Use a client to join a channel and install/execute chaincode as follows:
 
 ```
-./build/bin/peer channel create -o 127.0.0.1:7050 -c <channel ID> -f <path to channel creation tx>
-./build/bin/peer channel join -b ./<channel ID>.block
-./build/bin/peer channel update -o 127.0.0.1:7050 -c <channel ID> -f <path to anchor peer update tx>
-./build/bin/peer chaincode install -n <chaincode ID> -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/example02/cmd
-./build/bin/peer chaincode instantiate -o 127.0.0.1:7050 -C <channel ID> -n <chaincode ID> -v 1.2 -c '{"Args":["init","a","100","b","200"]}'
-./build/bin/peer chaincode query -C <channel ID> -n <chaincode ID> -c '{"Args":["query","a"]}'
-./build/bin/peer chaincode invoke -C <channel ID> -n <chaincode ID> -c '{"Args":["invoke","a","b","10"]}'
-./build/bin/peer chaincode query -C <channel ID> -n <chaincode ID> -c '{"Args":["query","a"]}'
-./build/bin/peer chaincode invoke -C <channel ID> -n <chaincode ID> -c '{"Args":["invoke","a","b","-10"]}'
-./build/bin/peer chaincode query -C <channel ID> -n <chaincode ID> -c '{"Args":["query","a"]}'
+./.build/bin/peer channel create -o 127.0.0.1:7050 -c <channel ID> -f <path to channel creation tx>
+./.build/bin/peer channel join -b ./<channel ID>.block
+./.build/bin/peer channel update -o 127.0.0.1:7050 -c <channel ID> -f <path to anchor peer update tx>
+./.build/bin/peer chaincode install -n <chaincode ID> -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/example02/cmd
+./.build/bin/peer chaincode instantiate -o 127.0.0.1:7050 -C <channel ID> -n <chaincode ID> -v 1.2 -c '{"Args":["init","a","100","b","200"]}'
+./.build/bin/peer chaincode query -C <channel ID> -n <chaincode ID> -c '{"Args":["query","a"]}'
+./.build/bin/peer chaincode invoke -C <channel ID> -n <chaincode ID> -c '{"Args":["invoke","a","b","10"]}'
+./.build/bin/peer chaincode query -C <channel ID> -n <chaincode ID> -c '{"Args":["query","a"]}'
+./.build/bin/peer chaincode invoke -C <channel ID> -n <chaincode ID> -c '{"Args":["invoke","a","b","-10"]}'
+./.build/bin/peer chaincode query -C <channel ID> -n <chaincode ID> -c '{"Args":["query","a"]}'
 ```
 
 ## Running with the sample clients

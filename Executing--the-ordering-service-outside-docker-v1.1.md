@@ -1,5 +1,7 @@
 If you need to fiddle with the code outside of any docker container, read the page explaining [how to compile the code](Compiling) before proceeding with these instructions.
 
+Make also sure to set the `$FABRIC_CFG_PATH` environment variable to the absolute path of the `./sampleconfig` directory of the fork. You should be able to do this by typing `export FABRIC_CFG_PATH=$GOPATH/src/github.com/hyperledger/fabric/sampleconfig/` in the command line. If you are using multiple terminals, you might need to type this command in each one of them.
+
 ## Launching 4 ordering nodes and a single frontend
 
 The first step is to generate the genesis block for the ordering service. Generate the block as follows:

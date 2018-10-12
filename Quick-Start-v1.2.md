@@ -125,6 +125,8 @@ This container includes the official examples available at the officiak HLF sour
 $ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/example02/cmd
 $ peer chaincode instantiate -o bft.frontend.1000:7050 -C channel47 -n example02 -v 1.2 -c '{"Args":["init","a","100","b","200"]}'
 ```
+You may notice that `chaincode instantiate` takes a few seconds to complete without presenting any output. This is because the peer is downloading and installing the docker images for the chaincode execution environment.
+
 ## 8. Issue invocations and queries
 
 You can now perform queries and invocations to the chaincode:
@@ -172,7 +174,7 @@ $ peer channel join -b channel47.block
 After the peer as fetched the ledger from one of the frontends, you can install the chaincode:
 
 ```
-$ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/chaincode_example02
+$ peer chaincode install -n example02 -v 1.2 -p github.com/hyperledger/fabric/examples/chaincode/go/example02/cmd
 ```
 
 Notice that since the chaincode is already instantiated at channel47, we do not need to explicitly instantiate it again.

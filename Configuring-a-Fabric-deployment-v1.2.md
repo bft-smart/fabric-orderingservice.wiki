@@ -1,4 +1,4 @@
-To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service. Moreover, it is assumed you have entry-level knowledge of both docker and Hyperledger Fabric and that you have already gone through the [quick start guide](Quick-start-v1.2).
+To configure the ordering nodes, frontends, peers, and clients, you can use the `prepare_<TYPE>_defaults.sh` scripts contained in the `./docker_images/` folder to obtain the default configuration files for each type of principal (where `<TYPE>` is either `orderingnode`,`frontend`, `peer`, or `cli`). This will create a new folder named `./<TYPE>_material` where you can review and edit the configuration files before incorporating them into containers. Once the configuration files are ready, they can be used in their respective containers by mounting them in volumes. The following steps describe how to create a new Fabric deployment with multiple organizations using our ordering service. Moreover, it is assumed you have entry-level knowledge of both docker and Hyperledger Fabric and that you have already gone through the [quick start guide](Quick-start-v1.2). You can also download the files in which this guide is based [here](configuration-v1.2.tar.gz).
 
 ## Fabric's crypto material
 
@@ -160,7 +160,7 @@ Organizations:
 
             Admins:
                 Type: Signature
-                Rule: "OR('Frontends.admin')"
+                Rule: "OR('FrontendsMSP.admin')"
 
     - &LaSIGE
 
@@ -233,7 +233,7 @@ Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresse
 3 3.node.bft 11000
 ```
 
-Edit the `GENESIS` and `MSPID` parameters at the `./<TYPE>__material/config/node.config` file. `GENESIS` should be the path to the genesis block within the container. `MSPID` should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
+Edit the `GENESIS` and `MSPID` parameters at the `./<TYPE>__material/config/node.config` file. `GENESIS` should be the path to the genesis block within the container. `MSPID` should be set to "OrderingNodesMSP" at the ordering nodes, and "FrontendsMSP" at the frontends.
 
 Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
