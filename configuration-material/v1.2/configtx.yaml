@@ -74,7 +74,7 @@ Organizations:
                 # Rule: "OR('FrontendsMSP.admin', 'FrontendsMSP.client')"
             Admins:
                 Type: Signature
-                Rule: "OR('Frontends.admin')"
+                Rule: "OR('FrontendsMSP.admin')"
 
     - &LaSIGE
         # DefaultOrg defines the organization which is used in the sampleconfig
