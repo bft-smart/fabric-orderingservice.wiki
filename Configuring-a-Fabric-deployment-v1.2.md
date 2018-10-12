@@ -160,7 +160,7 @@ Organizations:
 
             Admins:
                 Type: Signature
-                Rule: "OR('Frontends.admin')"
+                Rule: "OR('FrontendsMSP.admin')"
 
     - &LaSIGE
 
@@ -233,7 +233,7 @@ Edit the `./<TYPE>__material/config/hosts.config` file with the IDs, IP addresse
 3 3.node.bft 11000
 ```
 
-Edit the `GENESIS` and `MSPID` parameters at the `./<TYPE>__material/config/node.config` file. `GENESIS` should be the path to the genesis block within the container. `MSPID` should be set to "OrderingNodes" at the ordering nodes, and "Frontends" at the frontends.
+Edit the `GENESIS` and `MSPID` parameters at the `./<TYPE>__material/config/node.config` file. `GENESIS` should be the path to the genesis block within the container. `MSPID` should be set to "OrderingNodesMSP" at the ordering nodes, and "FrontendsMSP" at the frontends.
 
 Place the private key for the frontend/ordering node, as well as all certificates for both ordering nodes and frontends at `./<TYPE>__material/config/keys`. Rename each certificate generated with `cryptogen` to `cert<ID>.pem`, and the private key to `keystore.pem`. The contents of the directory should look as follows:
 
