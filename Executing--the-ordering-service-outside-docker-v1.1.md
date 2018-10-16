@@ -4,7 +4,7 @@ Make also sure to set the `$FABRIC_CFG_PATH` environment variable to the absolut
 
 ## Launching 4 ordering nodes and a single frontend
 
-The first step is to generate the genesis block for the ordering service. Generate the block as follows:
+The first step is to generate the genesis block for the ordering service. Make sure the parameter `Orderer->Addresses` in the `./fabric/sampleconfig/configtx.yaml` file is set to `- 127.0.0.1:7050`. Next, generate the block as follows:
 
 ```
 cd $GOPATH/src/github.com/hyperledger/fabric/
