@@ -264,7 +264,7 @@ system.initial.view = 0,1,2,3,4,6,7,8,9
 
 To configure the number of frontends present in the system, it suffices to generate the genesis block with the appropriate list in the `Orderer->Addresses` parameter in the `configtx.yaml` file (as previously mentioned). In addition, you can also configure the ordering service to tolerate either Byzantine faults or classic crash faults by setting the `system.bft` to `true` or `false`, respectively.
 
-To configure the each individual frontend, the `orderer.yaml` file must be edited as follows:
+To configure each individual frontend, the `orderer.yaml` file must be edited as follows:
 
 ```
 General
