@@ -267,7 +267,7 @@ To configure the number of frontends present in the system, it suffices to gener
 To configure each individual frontend, the `orderer.yaml` file must be edited as follows:
 
 ```
-General
+General:
 
     GenesisFile: /bft-config/genesisblock
 
