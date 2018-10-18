@@ -186,7 +186,9 @@ Application: &ApplicationDefaults
 ```
 _You can download the file represented above [here](configuration-material/v1.1/configtx.yaml)._
 
-As was already mentioned in the quick start guide, the genesis block must be created using the configtxgen tool provided the bftsmart/fabric-tools image. Another important detail is the fact that the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
+As was already mentioned in the quick start guide, the genesis block must be created using the configtxgen tool provided the bftsmart/fabric-tools image. Moreover, the parameter `Orderer->Addresses` must be a list of the frontend addresses, not a list of the ordering nodes. The ordering nodes stand behind the frontends and do not interact directly with any other Fabric component. 
+
+Once the genesis block is created, it must be disseminated across all ordering nodes and frontends using remote copying tools such as `scp` or `docker cp`. *Do not attempt to generate the genesis block at each hosts instead of copying it from a single location, because `configtxgen` cannot deterministically generate the same file even if all parameters are the same*.
 
 ## Ordering Nodes and Frontends
 
