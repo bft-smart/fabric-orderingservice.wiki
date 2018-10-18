@@ -6,9 +6,9 @@
 * **[v1.3](Quick-start-v1.3)**
 ***
 ### **[Configuring a deployment](Configuring-a-Fabric-deployment)**
-* **[v1.1](Configuring-a-Fabric-deployment-v1.1)**
-* **[v1.2](Configuring-a-Fabric-deployment-v1.2)**
-* **[v1.3](Configuring-a-Fabric-deployment-v1.3)**
+* **[v1.1](Configuring-a-deployment-v1.1)**
+* **[v1.2](Configuring-a-deployment-v1.2)**
+* **[v1.3](Configuring-a-deployment-v1.3)**
 ***
 ### **[Generating workload and measurements](Generating-workload-and-measurements)**
 ***
