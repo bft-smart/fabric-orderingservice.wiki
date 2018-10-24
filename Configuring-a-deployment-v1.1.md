@@ -216,7 +216,7 @@ cert0.pem  cert1000.pem  cert1.pem  cert2000.pem  cert2.pem  cert3.pem  keystore
 
 If you are familiar with the BFT-SMaRt library, you may have noticed that we are placing the keys associated to the Fabric deployment in the same place as the keys used by the library. This is because the ordering service is designed to make the library and the application share the same set of keys, instead of demanding developers to manage two independent set of keys.
 
-To setup the number of ordering nodes present in the system and the number of Byzantine faults to withstands, you need to edit the `system.servers.num`, `system.servers.f`, and `system.initial.view` parameters in the `./<TYPE>__material/config/system.config` file. For instance, to tolerate a single Byzantine fault (which requires a total of 4 nodes), the aforementioned parameters would look as follows:
+To setup the number of ordering nodes present in the system and the number of Byzantine faults to withstands, you need to edit the `system.servers.num`, `system.servers.f`, and `system.initial.view` parameters in the `./orderingnode__material/config/system.config` file. For instance, to tolerate a single Byzantine fault (which requires a total of 4 nodes), the aforementioned parameters would look as follows:
 
 ```
 system.servers.num = 4
