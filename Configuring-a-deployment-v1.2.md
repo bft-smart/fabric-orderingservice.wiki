@@ -264,7 +264,7 @@ system.initial.view = 0,1,2,3,4,6,7,8,9
 
 You can also configure the ordering service to tolerate either Byzantine faults or classic crash faults by setting the `system.bft` to `true` or `false`, respectively.
 
-To configure the number of frontends present in the system, it is necessary to generate the genesis block with the appropriate list in the `Orderer->Addresses` parameter in the `configtx.yaml` file (as previously mentioned). Moreover, it is also necessary to append each frontend ID to the `RECEIVERS` parameter in the `./<TYPE>__material/config/node.config` file.
+To configure the number of frontends present in the system, it is necessary to generate the genesis block with the appropriate list in the `Orderer->Addresses` parameter in the `configtx.yaml` file (as previously mentioned). Moreover, it is also necessary to append each frontend ID to the `RECEIVERS` parameter in the `./orderingnode__material/config/node.config` file.
 
 To configure each individual frontend, the `orderer.yaml` file must be edited as follows:
 
